@@ -2,12 +2,6 @@
 
 wav2letter++ is a fast, open source speech processing toolkit from the Speech team at Facebook AI Research built to facilitate research in end-to-end models for speech recognition. It is written entirely in C++ and uses the [ArrayFire](https://github.com/arrayfire/arrayfire) tensor library and the [flashlight](https://github.com/facebookresearch/flashlight) machine learning library for maximum efficiency. Our approach is detailed in this [arXiv paper](https://arxiv.org/abs/1812.07625).
 
-To start with wav2letter please have a look at wiki:
-- [Installation](https://github.com/facebookresearch/wav2letter/wiki/Installation-(Building)-wav2letter--)
-- [Data Preparation](https://github.com/facebookresearch/wav2letter/wiki/How-to-prepare-the-data%3F)
-- [Training](https://github.com/facebookresearch/wav2letter/wiki/Train-a-model)
-- [Testing / Beam Search Decoding](https://github.com/facebookresearch/wav2letter/wiki/Decoder-wiki)
-
 To get started with wav2letter++, checkout the [tutorials](https://github.com/facebookresearch/wav2letter/tree/master/tutorials) section.
 
 We also provide complete recipes for WSJ, Timit and Librispeech for previously published papers: data preparation step and models training/decoding recipes along with the pre-trained models. All of them can be found in [recipes](https://github.com/facebookresearch/wav2letter/tree/master/recipes) folder.
