@@ -1,5 +1,3 @@
-# Train
-
 At its simplest, training a model can be invoked with
 
 ```
@@ -7,8 +5,7 @@ At its simplest, training a model can be invoked with
 ```
 
 The flags to the train binary can be passed in a flagfile (see this example
-[flags file](../recipes/timit/configs/conv_relu/train.cfg)) or as flags on the
-command line:
+[flags file](https://github.com/facebookresearch/wav2letter/blob/master/tutorials/1-librispeech_clean/train.cfg)) or as flags on the command line:
 
 ```
 <train_cpp_binary> [train|continue|fork] \
@@ -40,7 +37,7 @@ Training supports three modes:
 
 We give a short description of some of the more important flags here. A
 complete list of the flag definitions and short descriptions of their meaning
-can be found [here](../src/common/Defines.cpp).
+can be found [here](https://github.com/facebookresearch/wav2letter/blob/master/src/common/Defines.cpp).
 
 The `datadir` flag is the base path to where all the `train` and `valid`
 dataset list files live. Every `train` path will be prefixed by `datadir`.
@@ -49,7 +46,7 @@ list. More details on dataset preparation can be found [here](data_prep.md).
 
 Similarly, the `archdir` and `tokensdir` are (optional) base paths to where the
 `arch` and `token` files live. For example, the complete architecture file path
-will be `<archdir>/<arch>`. More details on specifying architecture files can be found [here](arch.md).
+will be `<archdir>/<arch>`. More details on specifying architecture files can be found [here](https://github.com/facebookresearch/wav2letter/wiki/How-to-write-architecture-files%3F).
 `lexicon` flag is used to specify the lexicon which specifies the token sequence for a give word.
 
 The `rundir` flag is the base directory where the model will be saved and the
