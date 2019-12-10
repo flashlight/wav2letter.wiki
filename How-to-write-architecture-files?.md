@@ -1,5 +1,3 @@
-## Writing Architecture Files
-
 wav2letter++ provides a simple way to create `fl::Sequential` module for the acoustic model from text files. These are specified using  the gflags `-arch` and `-archdir`.
 
 Example architecture file:
