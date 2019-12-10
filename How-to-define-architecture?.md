@@ -1,4 +1,4 @@
-# Writing Architecture Files
+## Writing Architecture Files
 
 wav2letter++ provides a simple way to create `fl::Sequential` module for the acoustic model from text files. These are specified using  the gflags `-arch` and `-archdir`.
 
@@ -22,61 +22,129 @@ The first token in each line represents a specific flashlight/wav2letter module 
 
 Here, we describe how to specify different flashlight/wav2letter modules in the architecture files.
 
-**fl::Conv2D** `C2 [inputChannels] [outputChannels] [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding <OPTIONAL>] [yPadding <OPTIONAL>] [xDilation <OPTIONAL>] [yDilation <OPTIONAL>]`
-(input is expected to be `[Time, Width=1, inputChannels, Batch]`, and the output `[Time, Width=1, outputChannels, Batch]`)
+**fl::Conv2D** 
+```
+C2 [inputChannels] [outputChannels] [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding <OPTIONAL>] [yPadding <OPTIONAL>] [xDilation <OPTIONAL>] [yDilation <OPTIONAL>]
+```
+Input is expected to be `[Time, Width=1, inputChannels, Batch]`, and the output `[Time, Width=1, outputChannels, Batch]`.
 
-*(Use padding `= -1` for `fl::PaddingMode::SAME`)* <br/>
+*Use padding `= -1` for `fl::PaddingMode::SAME`*.
 
-**fl::Linear** `L [inputChannels] [outputChannels]` <br/>
-(input is expected to be `[inputChannels, *, * , *]`, and the output `[outputChannels, *, * , *]`)
+**fl::Linear** 
+```
+L [inputChannels] [outputChannels]
+```
+Input is expected to be `[inputChannels, *, * , *]`, and the output `[outputChannels, *, * , *]`.
 
-**fl::BatchNorm** `BN [totalFeatSize] [firstDim] [secondDim <OPTIONAL>] [thirdDim <OPTIONAL>]` <br/>
-(dimensions which are not presented in the list will be reduced for statistics computation)
+**fl::BatchNorm** 
+```
+BN [totalFeatSize] [firstDim] [secondDim <OPTIONAL>] [thirdDim <OPTIONAL>]
+```
+Dimensions which are not presented in the list will be reduced for statistics computation.
 
-**fl::LayerNorm** `LN [firstDim] [secondDim <OPTIONAL>] [thirdDim <OPTIONAL>]` <br/>
-(dimensions which are not presented in the list will be reduced for statistics computation)
+**fl::LayerNorm** 
+```
+LN [firstDim] [secondDim <OPTIONAL>] [thirdDim <OPTIONAL>]
+```
+Dimensions which are not presented in the list will be reduced for statistics computation.
 
-**fl::WeightNorm** `WN [normDim] [Layer]` <br/>
+**fl::WeightNorm** 
+```
+WN [normDim] [Layer]
+```
 
-**fl::Dropout** `DO [dropProb]` <br/>
+**fl::Dropout** 
+```
+DO [dropProb]
+```
 
 **fl::Pool2D**
-   1. Average : `A [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding] [yPadding]`
-   1. Max : `M [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding] [yPadding]`
+   1. Average 
+      ```
+      A [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding] [yPadding]
+      ```
+   1. Max 
+      ```
+      M [xFilterSz] [yFilterSz] [xStride] [yStride] [xPadding] [yPadding]
+      ```
 
-*(Use padding `= -1` for `fl::PaddingMode::SAME`)* <br/>
+*Use padding `= -1` for `fl::PaddingMode::SAME`*.
 
-**fl::View** `V [firstDim] [secondDim] [thirdDim] [fourthDim]`
+**fl::View** 
+```
+V [firstDim] [secondDim] [thirdDim] [fourthDim]
+```
+*Use `-1` to infer dimension, only one param can be a `-1`. Use `0` to use the corresponding input dimension*.
 
-*(Use `-1` to infer dimension, only one param can be a `-1`. Use `0` to use the corresponding input dimension.)* <br/>
+**fl::Reorder** 
+```
+RO [firstDim] [secondDim] [thirdDim] [fourthDim]
+```
 
-**fl::Reorder** `RO [firstDim] [secondDim] [thirdDim] [fourthDim]` <br/>
+**fl::ELU** 
+```
+ELU
+```
 
-**fl::ELU** `ELU` <br/>
+**fl::ReLU** 
+```
+R
+```
 
-**fl::ReLU** `R`  <br/>
+**fl::PReLU** 
+```
+PR [numElements <OPTIONAL>] [initValue <OPTIONAL>]
+```
 
-**fl::PReLU** `PR [numElements <OPTIONAL>] [initValue <OPTIONAL>]`  <br/>
+**fl::Log** 
+```
+LG
+```
 
-**fl::Log** `LG` <br/>
+**fl::HardTanh** 
+```
+HT
+```
 
-**fl::HardTanh** `HT`  <br/>
+**fl::Tanh** 
+```
+T
+```
 
-**fl::Tanh** `T` <br/>
+**fl::GatedLinearUnit** 
+```
+GLU [sliceDim]
+```
 
-**fl::GatedLinearUnit** `GLU [sliceDim]`  <br/>
-
-**fl::LogSoftmax** `LSM [normDim]` <br/>
+**fl::LogSoftmax** 
+```
+LSM [normDim]
+```
 
 **fl::RNN**
-   1. RNN : `RNN [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]`
-   1. GRU : `GRU [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]`
-   1. LSTM : `LSTM [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]` <br/>
+   1. RNN
+      ```
+      RNN [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]
+      ```
+   1. GRU
+      ```
+      GRU [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]
+      ```
+   1. LSTM 
+      ```
+      LSTM [inputSize] [outputSize] [numLayers] [isBidirectional] [dropProb]
+      ```
 
-**fl::Embedding**  `E [embeddingSize] [nTokens]`
+**fl::Embedding**  
+```
+E [embeddingSize] [nTokens]
+```
 
-**fl::AsymmetricConv1D**  `AC [inputChannels] [outputChannels] [xFilterSz] [xStride] [xPadding <OPTIONAL>] [xFuturePart <OPTIONAL>] [xDilation <OPTIONAL>]`
-(input is expected to be `[Time, Width=1, inputChannels, Batch]`, and the output `[Time, Width=1, outputChannels, Batch]`)
+**fl::AsymmetricConv1D**  
+```
+AC [inputChannels] [outputChannels] [xFilterSz] [xStride] [xPadding <OPTIONAL>] [xFuturePart <OPTIONAL>] [xDilation <OPTIONAL>]
+```
+Input is expected to be `[Time, Width=1, inputChannels, Batch]`, and the output `[Time, Width=1, outputChannels, Batch]`.
 
 **w2l::Residual**
 ```
