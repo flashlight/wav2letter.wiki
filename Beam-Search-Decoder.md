@@ -1,5 +1,5 @@
 ## Introduction
-![Diagram](decoder_sketch.png)
+![Diagram](https://github.com/facebookresearch/wav2letter/blob/master/docs/decoder_sketch.png)
 
 ### Major Components
 
