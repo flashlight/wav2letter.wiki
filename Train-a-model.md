@@ -21,6 +21,8 @@ The flags to the train binary can be passed in a flagfile (see this example
 --lrcrit=0.0001
 ```
 
+To define a file with model architecture for training please have a look at  [How to write architecture file?](https://github.com/facebookresearch/wav2letter/wiki/How-to-write-architecture-files%3F)
+
 ### Modes
 
 Training supports three modes:
