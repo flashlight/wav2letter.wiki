@@ -44,7 +44,7 @@ can be found [here](https://github.com/facebookresearch/wav2letter/blob/master/s
 The `datadir` flag is the base path to where all the `train` and `valid`
 dataset list files live. Every `train` path will be prefixed by `datadir`.
 Multiple datasets can be passed to `train` and `valid` as a comma-separated
-list. More details on dataset preparation can be found [here](data_prep.md).
+list. More details on dataset preparation can be found [here](https://github.com/facebookresearch/wav2letter/wiki/How-to-prepare-the-data%3F).
 
 Similarly, the `archdir` and `tokensdir` are (optional) base paths to where the
 `arch` and `token` files live. For example, the complete architecture file path
