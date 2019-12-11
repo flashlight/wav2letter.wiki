@@ -14,7 +14,7 @@
 | CMAKE_BUILD_TYPE         | <CMake build types> | Debug         |
 
 ## General Build Instructions
-First, clone the repository:
+Once you have [the needed dependencies](https://github.com/facebookresearch/wav2letter/wiki/Dependencies) installed, clone the repository:
 ```
 git clone --recursive https://github.com/facebookresearch/wav2letter.git
 ```
