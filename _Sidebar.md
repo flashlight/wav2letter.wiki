@@ -20,3 +20,4 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Beam-Search-Decoder'>Beam Search Decoder</a> 
 </details>
 
+[**Python bindings**](https://github.com/facebookresearch/wav2letter/wiki/Python-bindings)
