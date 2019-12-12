@@ -4,7 +4,6 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Dependencies'>Dependencies</a> <br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/General-building-instructions'>General building instructions</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Running-with-Docker'>Building and running with docker</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Python-bindings'>Building python bindings</a><br/>
 </details>
 
 <details>
@@ -20,4 +19,9 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Beam-Search-Decoder'>Beam Search Decoder</a> 
 </details>
 
-[**Python bindings**](https://github.com/facebookresearch/wav2letter/wiki/Python-bindings)
+<details>
+    <summary><b>Python bindings</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Python-bindings'>Building python bindings</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Docs</a><br/>
+</details>
+
