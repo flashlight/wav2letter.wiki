@@ -7,10 +7,11 @@ All of them have the method `apply` which can be used to transform the input dat
 ```python
 # imports
 from wav2letter.feature import FeatureParams, Mfcc
-import itertools
+import itertools as it
 
 # read the wave
-
+with open("path/to/file.wav") as f:
+    wavinput = [float(x) for x in it.chain.from_iterable(line.split() for line in f)]
 
 # create params struct
 params = FeatureParams()
@@ -22,6 +23,7 @@ params.num_cepstral_coeffs = 13
 params.use_energy = False
 params.zero_mean_frame = False
 params.use_power = False
+
 # define transformation and apply to the wave
 mfcc = Mfcc(params)
 features = mfcc.apply(wavinput)
@@ -47,10 +49,19 @@ TARGET_SZ_SQRT = 4, # scale to the sqrt of the target size
 ## Beam-search decoder
 Example how to define your own language model state 
 ```python
+from wav2letter.decoder import LMState
+
+# define own lm state
 class LMStateNew(LMState):
     some_helpful_var = 1
 
     def __init__(self, some_helpful_var):
         super().__init__()
         self.some_helpful_var = some_helpful_var
+
+# create two states and compare them
+st1 = LMStateNew(1)
+st2 = LMStateNew(2)
+print(s1.compare(s2))
 ```
+
