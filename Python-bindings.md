@@ -49,6 +49,22 @@ TARGET_SZ_SQRT = 4, # scale to the sqrt of the target size
 ## Beam-search decoder
 Currently only lexicon based beam-search decoder is supported. Also only n-gram (KenLM) language model is supported for python bindings. However, one can define custom language model inside python and use it for decoding, details see below.
 
+To run decoder one first should define its options:
+```python
+from wav2letter.decoder import DecoderOptions
+opts = DecoderOptions(
+    beam_size,  
+    token_beam_size, # restrict number of tokens by top am scores (if you have a huge token set)
+    beam_threshold, # thr
+    lm_weight,
+    word_score, 
+    unk_score, 
+    sil_score,
+    eos_score, 
+    log_add, 
+    criterion_type # CriterionType.ASG or CriterionType.CTC
+    )
+```
 
 ### Define your own language model for beam-search decoding
 One can define custom language model in python and use it for beam-search decoding. 
@@ -126,5 +142,5 @@ print(state, custom_lm.mapping_states[state], score)
 and for decoder:
 
 ```python
-decoder = LexiconDecoder(options, trie, custom_lm, sil_idx, blank_inx, unk_idx, transitions, is_token_lm)
+decoder = WordLMDecoder(options, trie, custom_lm, sil_idx, blank_inx, unk_idx, transitions)
 ```
