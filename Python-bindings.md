@@ -68,8 +68,8 @@ options = DecoderOptions(
     )
 ```
 
-Then we should prepare tokens dictionary (tokens for which acoustic models returns probability for each frame), lexicon (mapping between words and its spelling with the tokens set), 
-Details on the tokens and lexicon files format have a look at [Data Preparation](https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation)
+Then we should prepare tokens dictionary (tokens for which acoustic models returns probability for each frame), lexicon (mapping between words and its spelling with the tokens set).
+Details on the tokens and lexicon files format have a look at [Data Preparation](https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation).
 
 ```python
 from wav2letter.common import Dictionary, load_words, create_word_dict, tkn_to_idx
