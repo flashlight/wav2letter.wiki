@@ -47,23 +47,89 @@ TARGET_SZ_SQRT = 4, # scale to the sqrt of the target size
 ```
 
 ## Beam-search decoder
-Currently only lexicon based beam-search decoder is supported. Also only n-gram (KenLM) language model is supported for python bindings. However, one can define custom language model inside python and use it for decoding, details see below.
+Currently only lexicon-based beam-search decoder is supported. Also only n-gram (KenLM) language model is supported for python bindings. However, one can define custom language model inside python and use it for decoding, details see below. To have better understanding how this beam-search decoder works please see [Beam-search decoder section](https://github.com/facebookresearch/wav2letter/wiki/Beam-Search-Decoder). 
 
 To run decoder one first should define its options:
 ```python
 from wav2letter.decoder import DecoderOptions
-opts = DecoderOptions(
-    beam_size,  
+
+
+options = DecoderOptions(
+    beam_size, # number of top hypothesis to preserve at each decoding step
     token_beam_size, # restrict number of tokens by top am scores (if you have a huge token set)
-    beam_threshold, # thr
-    lm_weight,
-    word_score, 
-    unk_score, 
-    sil_score,
-    eos_score, 
-    log_add, 
-    criterion_type # CriterionType.ASG or CriterionType.CTC
+    beam_threshold, # preserve a hypothesis only if its score is not far away from the current best hypothesis score
+    lm_weight, # language model weight for LM score
+    word_score, # score for words appearance in the transcription
+    unk_score, # score for unknown word appearance in the transcription
+    sil_score, # score for silence appearance in the transcription
+    eos_score, # score for eos appearance in the transcription (for Seq2Seq decoder only)
+    log_add, # the way how to combine scores during hypotheses merging (log add operation, max)
+    criterion_type # supports only CriterionType.ASG or CriterionType.CTC
     )
+```
+
+Then we should prepare tokens dictionary (tokens for which acoustic models returns probability for each frame), lexicon (mapping between words and its spelling with the tokens set), 
+Details on the tokens and lexicon files format have a look at [Data Preparation](https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation)
+
+```python
+from wav2letter.common import Dictionary, load_words, create_word_dict, tkn_to_idx
+
+
+tokens_dict = Dictionary("path/tokens.txt")
+# for ASG add used repetition symbols, for example
+# token_dict.add_entry("1")
+# token_dict.add_entry("2")
+
+lexicon = load_words("path/lexicon.txt") # returns LexiconMap
+word_dict = create_word_dict(lexicon) # returns Dictionary
+```
+
+To create language model for KenLM use
+```python
+from wav2letter.decoder import KenLM
+
+
+lm = KenLM("path/lm.arpa", word_dict) # or "path/lm.bin"
+```
+
+Get the unknown and silence indices from the token dict and word dict to pass them into decoder:
+```python
+sil_idx = token_dict.get_index("|")
+unk_idx = word_dict.get_index("<unk>")
+```
+
+Now define the lexicon `Trie` to restrict beam-search decoder search:
+```python
+from wav2letter.decoder import Trie, SmearingMode
+
+
+trie = Trie(token_dict.index_size(), sil_idx)
+start_state = lm.start(False)
+
+for word, spellings in lexicon.items():
+    usr_idx = word_dict.get_index(word)
+    _, score = lm.score(start_state, usr_idx)
+    for spelling in spellings:
+        spelling_idxs = tkn_to_idx(spelling, token_dict, 1) # convert spelling string into vector of indices
+        trie.insert(spelling_idxs, usr_idx, score)
+
+    trie.smear(SmearingMode.MAX) # propagate word score to each spelling node to have some lm proxy score in each node.
+```
+
+Now we can run lexicon-based decoder:
+```python
+import numpy
+from wav2letter.decoder import WordLMDecoder
+
+
+blank_idx = token_dict.get_index("#") # for CTC
+transitions = numpy.zeros((token_dict.index_size(), token_dict.index_size()) # for ASG fill up with correct values
+decoder = WordLMDecoder(options, trie, lm, sil_idx, blank_idx, unk_idx, transitions)
+# emissions is numpy.array of acoustic model predictions with shape [T, N], where T is time, N is number of tokens
+results = decoder.decode(emissions.ctypes.data, T, N) 
+# results[i].tokens contains tokens sequence (with length T)
+# results[i].score contains score of the hypothesis
+# results is sorted array with the best hypothesis stored with index=0.
 ```
 
 ### Define your own language model for beam-search decoding
