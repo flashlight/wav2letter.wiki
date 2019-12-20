@@ -119,12 +119,13 @@ for word, spellings in lexicon.items():
 Now we can run lexicon-based decoder:
 ```python
 import numpy
-from wav2letter.decoder import WordLMDecoder
+from wav2letter.decoder import LexiconDecoder
 
 
 blank_idx = token_dict.get_index("#") # for CTC
 transitions = numpy.zeros((token_dict.index_size(), token_dict.index_size()) # for ASG fill up with correct values
-decoder = WordLMDecoder(options, trie, lm, sil_idx, blank_idx, unk_idx, transitions)
+is_token_lm = False # we use word-level LM
+decoder = LexiconDecoder(options, trie, lm, sil_idx, blank_idx, unk_idx, transitions, is_token_lm)
 # emissions is numpy.array of acoustic model predictions with shape [T, N], where T is time, N is number of tokens
 results = decoder.decode(emissions.ctypes.data, T, N) 
 # results[i].tokens contains tokens sequence (with length T)
@@ -208,5 +209,5 @@ print(state, custom_lm.mapping_states[state], score)
 and for decoder:
 
 ```python
-decoder = WordLMDecoder(options, trie, custom_lm, sil_idx, blank_inx, unk_idx, transitions)
+decoder = LexiconDecoder(options, trie, custom_lm, sil_idx, blank_inx, unk_idx, transitions, False)
 ```
