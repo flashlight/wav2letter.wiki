@@ -7,15 +7,15 @@
 </details>
 
 <details>
-    <summary><b>Train a model</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data Preparation</a> <br/>
+    <summary><b>Training</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data preparation</a> <br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing architecture files</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Training</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train a model</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed training</a><br/>
 </details>
 
 <details>
-    <summary><b>Beam Search Decoder</b></summary>
+    <summary><b>Decoding</b></summary>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Beam-Search-Decoder'>Beam Search Decoder</a> 
 </details>
 
