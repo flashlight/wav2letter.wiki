@@ -1,7 +1,7 @@
 [**Home**](https://github.com/facebookresearch/wav2letter/wiki)
 <details>
-    <summary><b>Downloading and installing</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Dependencies'>Dependencies</a> <br/>
+    <summary><b>Installation</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Dependencies'>Dependencies</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/General-building-instructions'>General building instructions</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Running-with-Docker'>Building and running with docker</a><br/>
 </details>
