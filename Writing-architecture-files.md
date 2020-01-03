@@ -44,7 +44,7 @@ Dimensions which are not presented in the list will be reduced for statistics co
 ```
 LN [firstDim] [secondDim <OPTIONAL>] [thirdDim <OPTIONAL>]
 ```
-Dimensions which are not presented in the list will be reduced for statistics computation.
+Dimensions along which which normalization is computed (these axes will be reduced for statistics computation).
 
 **fl::WeightNorm** 
 ```
