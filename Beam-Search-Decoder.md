@@ -1,251 +1,247 @@
+## Notation
+
+* AM - acoustic model
+* LM - language model
+* WER - Word Error Rate
+* LER - Letter Error Rate
+
 ## Introduction
-![Diagram](https://github.com/facebookresearch/wav2letter/blob/master/docs/decoder_sketch.png)
 
-### Major Components
+After an AM is trained, one can get the transcription of a audio by running either the **greedy path** (the greedy best path using only acoustic model predictions, in the code Viterbi name is used) or the **beam-search decoding** with LM incorporated. 
 
-* The **test** binary is used to compute basic statistics like letter error rate
-  (LER) and word error rate (WER) given an acoustic model (AM) using the greedy best
-  path without the constraints of lexicon or language model (LM). It will
-  also generate an **Emission Set** including the emission matrix as well as other
-  target-related information for each sample so that the **Emission Set** can be
-  fed into the decoder directly to generate transcripts without running AM
-  forwarding again.
-* The **decode** binary is a beam search decoder that attempts to find for each
-  sample the best transcript that minimizes WER using an external LM.
-  It can take as input either an emission set generated from the test binary, or
-  an AM to generate emissions at runtime. We suggest generating the
-  **Emission Set** before decoding if running a hyper-parameter search over the
-  same dataset.
+## Greedy Path 
 
-### Things you need to know
-* Types of decoders:
-  * Word-LM or Token-LM?
-    * If `-decodertype` flag is set to `wrd` (by default),
-    then the decoder will query the word-level LM only when it proposes a valid
-    word in the lexicon.
-    * Otherwise, if set to `tkn`, the decoder will
-    query the token-level LM each time a new token is proposed into the
-    transcript.
-    * In principle, unigrams in the token LM should match with the
-    tokens used in AM training, while the unigrams in the word LM are valid
-    words already, and a lexicon is requested to map those words into spellings,
-    i.e. a sequence of AM tokens.
-  * Lexicon or Lexicon-free?
-    * If `-uselexicon=true` (by default it is `true`) flag is specified, i.e. a lexicon is
-    provided to the decoder, then the decoder will only generate words
-    that are present in the lexicon.
-    * Otherwise (`-uselexicon=false`), all possible combinations of tokens may
-    appear in the final transcript, and the final word sequence will be
-    determined by splitting the transcripts with token `-wordseparator`.
-    * Note that the lexicon-free decoder only works with token-level LM because
-    lexicon-free decoding has no notion of a set of valid words.
-  * Seq2Seq: If `-criterion` flag is set to `seq2seq`, seq2seq decoder will be
-    used. Note that the current implementation of seq2seq decoder only supports
-    lexicon-free decoding with token-level LM.
-* Types of language models:
-  * KenLM: We are using the [KenLM toolkit](https://kheafield.com/code/kenlm/)
-    for n-gram LMs.
-  * ConvLM: We also implemented the [Convolutional Language Model](https://arxiv.org/abs/1812.06864)
-    using [flashlight](https://github.com/facebookresearch/flashlight) and it is
-    incorporated into the decoder.
-* Lexicon: The set of allowed words and their possible spellings used by the
-  decoder. Each line is a word and spelling pair that are separated by a tab.
-  The spelling is represented by a space-separated sequence of tokens. An
-  example entry could be `apple	a p p l e |`, where the pipe `|` at the end
-  should be the same as `-wordseparator` used in AM training. Note that the same
-  word may have multiple spellings; these should be on separate lines. To better
-  utilize the decoder, the spellings in the lexicon should match with the ones
-  used during AM training. For example, if we mapped `I like Hello-kitty` to
-  `| i | l i k e | h e l l o | k i t t y |` during AM training, we would better
-  have `h e l l o | k i t t y |` as the spelling of word `Hello-kitty`.
-* Emission Set:
-  * `emissions`: A vector of column-major T x N floating-point matrices of
-    AM scores (e.g. log-probabilities) for each sample. T is the number of
-    output frames and N is the number of tokens.
-  * `wordTargets`: Word targets in string of each sample.
-  * `tokenTargets`: Token targets in indices of each sample.
-  * `sampleIds`: Sample IDs in string of each sample.
-  * `transition`: (optional) If AM is trained with ASG criterion, this is the
-    N x N floating-point transition matrix.
-  * `emissionT`: The number of output frames T for each sample
-  * `emissionN`: The number of tokens N
-  * `gflags`: All the flags we used for training and testing
-* LER: Letter error rate usually represents token error rate, where the `token`s
-  are the smallest unit we specified as target during training. If we set the
-  `-usewordpiece` flag to be true, then LER will be computed on the
-  single-letter sequence after each word-piece is split.
-* Online decoding: Decoders, except seq2seq decoder, are now supporting online
-  decoding, which may consume small chunks of emissions of audio as input. At
-  the time we want to have a look at the transcript so far, we may get the
-  best transcript and prune the hypothesis space and keep decoding further.
+To get the greedy path, one should use the **Test binary** in the following way
 
-
-## Running scripts
-
-### Test
-
-```
-<test_cpp_binary> \
--am <path/to/acoustic_model.bin> \
--emission_dir <path/to/emission_dir/> \
--test <path/to/testset/> \
--maxload -1 \
--show
+```sh
+wav2letter/build/Test \
+  --am path/to/train/am.bin \
+  --maxload 10 \
+  --test path/to/test/list/file 
 ```
 
-We load the AM and its flags/configuration based on the `-am` flag. We
-will reuse things like `-datadir` and `-tokens` from it. But it is also possible
-to override the flags from command line. `-emission_dir` specifies the path to
-the directory we save the `Emission Set`. The flags `-datadir` and `-test` are
-concatenated to specify the datasets we want to run experiments on. Note that we
-can test on more than 1 dataset, they must be in the same `-datadir` and are
-specified as a comma-separated list to `test`.
+For this particular example, greedy paths will be computed on 10 random samples (`--maxload=10`) from the test list file and WER and LER will be printed on the screen. To run on the all samples, set `--maxload=-1`.
 
-### Decode
-When decoding ASG/CTC models, we just need to specify one of the `-am` and
-`-emission_dir` flags, because once we get the emissions we will never use the
-AM again. But for Seq2seq decoder, `-am` is required, since we need the RNN
-decoder part during beam search. The flag `-sclite` specifies the path to save
-the logs, including the *stdout* log and the hypotheses and references in
-*sclite* format ([trn](http://www1.icsi.berkeley.edu/Speech/docs/sctk-1.2/infmts.htm#trn_fmt_name_0)).
-Note that AM type, as well as other things we specified for AM training, can be
-inferred from `-am` or **Emission Set**.
+While running the **Test binary**, the AM is loaded and all the saved flags will be used if you don’t specify them in the command line. For example, tokens and lexicon paths. So, in case you want to overwrite them, you should directly specify them:
 
-Below are commands to decode with different types of decoders. Please refer to
-[here](https://github.com/facebookresearch/wav2letter/blob/master/src/common/Defines.cpp)
-for the detailed meaning of each flag.
-
-#### Lexicon + Word-LM (Using `-am`)
-```
-<decode_cpp_binary> \
--lexicon <path/to/words.txt> \
--am <path/to/acoustic_model.bin> \
--lm <path/to/word_language_model.bin> \
--test <path/to/testset/> \
--sclite <path/to/save/logs/> \
--lmweight 4 \
--wordscore 2.2 \
--maxload 50 \
--beamsize 2500 \
--beamthreshold 100 \
--silweight -1 \
--nthread_decoder 8 \
--smearing max \
--show \
--showletters
+```sh
+wav2letter/build/Test \
+  --am path/to/train/am.bin \
+  --maxload 10 \
+  --test path/to/test/list/file \
+  --tokensdir path/to/tokens/dir \
+  --tokens tokens.txt \
+  --lexicon path/to/the/lexicon/file
 ```
 
-#### Lexicon + Word-LM (Using `-emission_dir`)
-```
-<decode_cpp_binary> \
--lexicon <path/to/words.txt> \
--emission_dir <path/to/emission_dir/> \
--lm <path/to/word_language_model.bin> \
--test <path/to/testset/> \
--sclite <path/to/save/logs/> \
--lmweight 4 \
--wordscore 2.2 \
--maxload 50 \
--beamsize 2500 \
--beamthreshold 100 \
--silweight -1 \
--nthread_decoder 8 \
--smearing max \
--show \
--showletters
-```
 
-#### Lexicon + Token-LM
+The **Test binary** can be used also to generate an **Emission Set** including the emission matrix as well as other target-related information for each sample. All flags are also stored in the **Emission Set**. Specifically, the emission matrix of the CTC/ASG model is the posterior, while for seq2seq models, it is an encoded audio with a series of embeddings. The **Emission Set** can be fed into the **Decode binary** directly to generate transcripts without running AM forwarding again. To set the directory where to store **Emission Set** use the flag  `--emission_dir path/to/emission/dir` (default value is `''`) and the `--test` will be used as a file name.
+
+Summarization on flags to run **Test binary**:
+
+|Flags	|Flag Type	|Default Value	|Flag Example Value	|Reused from the AM training/ Emission Set	|Description	|
+|:---:	|:---:	|:---:	|:---:	|:---:	|:---:	|
+|`am`	|string	|`''` 	|`--am path/to/am/file`	|N	|Full path to the acoustic model binary file	|
+|`emission_dir`	|string	|`''` 	|`--emission_dir path/to/emission/dir`	|N	|Path to the directory where emission set will be stored to prevent running the AM forward pass during beam-search decoding.	|
+|`datadir`	|string	|`''` 	|`--datadir path/to/the/list/file/dir`	|Y	|This prefix is used to define full path to the test list. Set it to `''` in case you specify full path in the `--test`.	|
+|`test`	|string	|`''` 	|`--test path/to/the/test/list/file`	|Y	|Path to the test list file (where `id path duration transcription` are stored, transcription can be empty).  `--datadir` parameter is used as prefix for this path (concatenation of paths is done)	|
+|`maxload`	|int	|-1	|`--maxload 300`	|N	|Number of random sample to process (value -1, means all samples)	|
+|`show`	|bool	|`false`	|`--show`	|N	|To print word transcriptions (target and predicted) for each sample into stdout	|
+|`showletters`	|bool	|`false`	|`--showletters`	|N	|To print token transcriptions (target and predicted) for each sample into stdout	|
+|`sclite`	|string	|`''` 	|`--sclite path/to/file`	|N	|Specifies the path to save the logs, including the *stdout* log and the hypotheses and references in *sclite* format ([trn](http://www1.icsi.berkeley.edu/Speech/docs/sctk-1.2/infmts.htm#trn_fmt_name_0))	|
+
+## Beam-search Decoders
+
+### 1. Beam-search Decoder Types
+
+We support lexicon-base beam-search decoder and lexicon-free beam-search decoder for acoustic models trained with CTC, ASG and Seq2Seq criterion. 
+
+#### 1.1 Lexicon-based beam-search decoder (`uselexicon=true`)
+For a lexicon-based decoder we restrict our search by the lexicon provided by a user. In other words, generated transcriptions only contain words from the lexicon. 
+
+The lexicon is a mapping from words to their tokens sequence, spellings. The tokens set should be identical to the one used in AM training, details see in the [Data Preparation](https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation). For example, if we train AM with letters as a token set `{a-z}` then word “world” should have spelling “w o r l d”. 
+
+To optimize the decoding performance, spellings of the words are stored in a `Trie`. Each node in the `Trie` corresponds to a token. Some nodes, usually the leaf nodes, represent valid words containing the spelling of tokens on the path from `Trie` root to it. In case we have “hello”, “world“, ”pineapple“, ”pine“ in the lexicon and letters are our tokens set we will have as a trie:
+
 ```
-<decode_cpp_binary> \
--lexicon <path/to/words.txt> \
--am <path/to/acoustic_model.bin> \
--lm <path/to/token_language_model.bin> \
--test <path/to/testset/> \
--sclite <path/to/save/logs/> \
--decodertype tkn \
--lmweight 4 \
--wordscore 2.2 \
--maxload 50 \
--beamsize 2500 \
--beamthreshold 100 \
--silweight -1 \
--nthread_decoder 8 \
--smearing max \
--show \
--showletters
+root → h → e → l → l → o ([hello])
+root → w → o → r → l → d ([world])
+root → p → i → n → e ([pine]) → a → p → p → l → e → ([pineapple])
 ```
 
-#### Lexicon-free + Token-LM
+#### 1.2 Lexicon-free beam-search decoder (`uselexicon=false`)
+The lexicon-free beam-search decoder considers any possible token as candidates and there is no notion of words during decoding. In this case, a word separator should be set by `--wordseparator` and included into tokens set for AM training. The word separator is treated and predicted as all the other normal tokens. After obtaining the transcription in tokens, word separator is used to split the sequence into words. Usually, when we use word-pieces as target units, the word separator can be part of the token. To correctly handle this case, one should set `--usewordpiece=true`.
+
+
+### 2. Beam-search Optimization
+
+At each decoding step, we preserve only top `beamsize` hypotheses in the beam according to their accumulated scores. Apart from the beam size, `beamthreshold` is used to limit the score range of the hypothesis in the beam, i.e. hypothesis, whose score gaps from the best are larger than this threshold, are also removed from the beam. In addition, we can also restrict the number of tokens to propose for each hypotheses. The tokens beam size `--beamsizetoken` limits the search space to only the top tokens according to AM scores. This is extremely useful for lexicon free decoding, since there is no lexicon constraints.
+
+### 3. Language Model Incorporation
+
+In the beam-search decoder, a language model trained with external data can be included and its scores (log-probability) will be accumulated together with AM scores. 
+
+#### 3.1 Level of language model tokens
+LM can be operated on either words or tokens (which is the same as the ones used to train AM). In other words, the LM can be queried each time when a new word or token is proposed. One can set this via `--decodertype`. Note that word-based LM can be used only with lexicon-based beam-search decoder, i.e. if `--decodertype=wrd` then `uselexicon` flag is ignored.
+
+If LM is word-based, the LM score is applied only when a completed word is proposed. In order to maintain the score scale of all the hypothesis in the beam and properly rank the partial words, we approximate the LM score of partial words by their `highest` possible unigram score. This can be easily computed by recursively smear upward the trie with the real unigram scores on the nodes with valid words. Three types of smearing are supported:  `logadd` (a.k.a `logadd(a, b)=log(exp(a) + exp(b))`, `max` (pick the maximum score among children nodes scores and current node score) or `none` (no smearing). It can be set by `--smearing.`
+
+#### 3.2 Types of language models
+Currently we are supporting decoding with the following language models: ZeroLM, KenLM and ConvLM. To specify LM type use `--lmtype [kenlm, convlm]`. To use ZeroLM set the `--lm=''`. 
+
+**ZeroLM** is a fake LM which always returns 0 as score. It is served as a proxy to conduct beam-search on only AM scores without breaking API.
+
+**KenLM** language model can be trained standalone with [KenLM library](https://kheafield.com/code/kenlm/). The text data should be prepared accordingly to the acoustic model data. For example, in case of word-level LM if your AM token set doesn’t contain punctuation, then remove all punctuation from the data. In case of token-level LM training one should split words into tokens set sequence and only then train LM on such data in a way that LM predicts probability for a token (not for a word). Both of the `.arpa` and the binarized `.bin` LM can be used in the wav2letter.
+
+**ConvLM** models are convolutional neural networks. They are currently trained in the [fairseq](https://github.com/pytorch/fairseq) and then converted into flashlight-serializable models ([example](https://github.com/facebookresearch/wav2letter/blob/master/recipes/models/lexicon_free/librispeech/convert_convlm.sh) how we are doing this) to be able to load in wav2letter. `--lm_vocab` should be specified as it is a dictionary to map tokens into indices in the ConvLM training. Note that this token set is usually different from the one used in wav2letter AM training. Each line of this file is a single token (char, word, word-piece, etc.) and the token index is exactly its line number. 
+
+To efficiently decode with ConvLM, which is pretty expensive on running the forward pass, we design a dynamic cache to hold the probabilities over all the tokens given the candidates generated from the previous frame. This way, when we want to propose new candidates, we can easily check the cache for its pre-computed LM score. In other words, we only need to run the ConvLM forward pass in batches at the end of decoding each frame, when all the possible new candidates are gathered. Thus, the batching and caching can greatly reduce the number of the forward passes we need to run in total.
+
+Usually, the cache has size `beam size` x `number of classes in ConvLM` in main memory. If we cannot feed `beam size` samples to ConvLM in a single batch, `--lm_memory` is used to limit the size of input batch. `--lm_memory` is a integer
+which requires `input batch size` x `LM context size` < `--lm_memory`. For example, if the context size or receptive field of a ConvLM is 50, then no matter what the beam size or the number of new candidates is, we can only feed 100 samples in a single batch if `--lm_memory` is set to `5000`.
+
+|Flags	|ZeroLM	|KenLM	|ConvLM	|
+|:---:	|:---:	|:---:	|:---:	|
+|`lm`	|`''`	|`path/to/lm/model`	|`path/to/lm/model` |
+|`lmtype`	|X	|`kenlm`	|`convlm`	|
+|`lm_vocab`	|X	|X	|*V*	|
+|`lm_memory`	|X	|X	|*V*	|
+|`decodertype`	|X	|*V*	|*V*	|
+
+### 4. Distributed Decoding
+
+We support decoding a dataset using several threads by setting `--nthread_decoder`. The samples in the dataset are dispatched equally to each thread. In case of decoding CTC/ASG models with KenLM language model, `--nthread_decoder` is simply the number of CPU threads to run beam-search decoding. If one wants to decode Seq2Seq models or with ConvLM, we need to use [Flashlight](https://github.com/facebookresearch/flashlight) to run forward pass in each thread. Since forwarding is not thread-safe, each thread needs to acquire resources for its own and a copy of acoustic model (the seq2seq criterion) and LM will be stored on the device it requested. Specifically, if `flashlight` is built with CUDA backend, 1 GPU is required per thread and `--nthread_decoder` should be no larger than the number of visible GPUs.
+
+
+### 5. Online beam-search decoding
+
+Decoders, except Seq2Seq decoder, are now supporting online decoding. It consumes small chunks of emissions of audio as input. At the time we want to have a look at the transcript so far, we may get the best transcript and prune the hypothesis space and keep decoding further.
+
+
+## Full list of flags related to the beam-search decoding
+
+### Beam-search decoder options to be specified (with examples)
+
+|Flags |CTC / ASG criterion (Lexicon-based)	|Seq2Seq criterion (Lexicon-based)	|CTC / ASG criterion (Lexicon-free)	|Seq2Seq criterion (Lexicon-free)	|
+|:---:	|:---:	|:---:  |:---:	|:---:	|
+|`criterion`	|`ctc` / `asg`	|`seq2seq`	|`ctc` / `asg`	| `seq2seq`	|
+|`lmweight`	|*V*	|*V*	|*V*	|*V*	|
+|`beamsize `	|*V*	|*V*	|*V*	|*V*	|
+|`beamsizetoken`	|*V*	|*V*	|*V*	|*V*	|
+|`beamthreashold`	|*V*	|*V*	|*V*	|*V*	|
+|`uselexicon`	|`true`	| `true`	|`false`	|`false`	|
+|`lexicon`	|`path/to/the/lexicon/file`	|`path/to/the/lexicon/file`	|`''`	| `''`	|
+|`smearing`	|`none` / `max` / `logadd`	|`none` / `max` / `logadd`	|X	|X	|
+|`wordscore`	|*V*	|*V*	|X	|X	|
+|`wordseparator`	|X	|X	|*V*	|*V*	|
+|`unkscore`	|*V*	|X	|*V*	|X	|
+|`silscore`	|*V*	|X	|*V*	|X	|
+|`eosscore`	|X	|*V*	|X	|*V*	|
+|`attentionthreshold`	|X	|*V*	|X	|*V*	|
+|`smoothingtemperature`	|X	|*V*	|X	|*V*	|
+
+### Common flags
+
+|Flags	|Flag Type	|Default Value	|Flag Example Value	|Reused from the AM training/ Emission Set	|Description	|
+|:---:	|:---:	|:---:	|:---:	|:---:	|:---:	|
+|`am`	|string	|`''` 	|`--am path/to/am/file`	|N	|Full path to the acoustic model binary file. Ignored if `emission_dir` is specified.	|
+|`emission_dir`	|string	|`''` 	|`--emission_dir path/to/emission/dir`	|N	|Path to the directory with stored emission data from the **Test binary** to prevent running the AM forward pass during beam-search decoding	|
+|`datadir`	|string	|`''` 	|`--datadir path/to/the/list/file/dir`	|Y	|This prefix is used to define full path to the test list. Set it to `''` in case you specify full path in the `--test`.	|
+|`test`	|string	|`''` 	|`--test path/to/the/test/list/file`	|Y	|Path to the test list file (where `id path duration transcription` are stored, transcription can be empty).  `--datadir` parameter is used as prefix for this path (concatenation of paths is done)	|
+|`maxload`	|int	|-1	|`--maxload 300`	|N	|Number of random sample to process (value -1, means all samples)	|
+|`show`	|bool	|`false`	|`--show`	|N	|To print word transcriptions (target and predicted) for each sample into stdout	|
+|`showletters`	|bool	|`false`	|`--showletters`	|N	|To print token transcriptions (target and predicted) for each sample into stdout	|
+|`nthread_decoder`	|int	|1	|`--nthread_decoder 4`	|N	|Number of threads to run beam-search decoding (details in **Distributed running** section)	|
+|`sclite`	|string	|`''` 	|`--sclite path/to/file`	|N	|Specifies the path to save the logs, including the *stdout* log and the hypotheses and references in *sclite* format ([trn](http://www1.icsi.berkeley.edu/Speech/docs/sctk-1.2/infmts.htm#trn_fmt_name_0))	|
+
+### Flags related to the beam-search algorithm
+
+|Flags	|Flag Type	|Default Value	|Flag Example Value	|Reused from the AM training/ Emission Set	|Description	|
+|:---:	|:---:	|:---:	|:---:	|:---:	|:---:	|
+|``uselexicon``	|bool	|`true`	|`--uselexicon`	|N	|True to set lexicon-based beam-search decoding, false - to set lexicon-free	|
+|`lexicon`	|string	|`''` |`--lexicon path/to/the/lexicon/file`	|Y	|Path to the lexicon file where mapping of words into tokens is given (is used in case of lexicon-based beam-search decoding)	|
+|`lm`	|string	|`''` 	|`--lm path/to/the/lm/file`	|N	|Full path to the language model binary file (use `''` to use zero LM)	|
+|`lm_vocab`	|string	|`''` 	|`--lm_vocab path/to/lm/vocab/file`	|N	|Path to vocabulary file defines the mapping between indices and neural-based LM tokens	|
+|`lm_memory`	|double	|5000	|`--lm_memory 3000`	|N	|Total memory to define the batch size used to run forward pass for neural-based LM model	|
+|`lmtype`	|string: `kenlm` / `convlm`	|`kenlm`	|`--lmtype kenlm`	|N	|Language model type	|
+|`decodertype`	|string: `wrd` / `tkn`	|`wrd`	|`--decodertype tkn`	|N	|Language model token type: `wrd` for word-level LM, `tkn` - for token-level LM (tokens should be the same as an acoustic model tokens set). If `wrd` value is set then `uselexicon` flag is ignored and lexicon-based beam search decoding is used.	|
+|`wordseparator`	|string	| `\|`	|`--wordseparator _`	|Y	|Token to be used as a separator of words (is used to get word transcription from the token transcription for the lexicon-free beam-search decoder)	|
+|`usewordpiece`	|bool	|`false`	|`--usewordpiece false`	|Y	|Defines if acoustic model is training with tokens where word separator is not a separate token, default false (for example with word-pieces `hello world` -> `*he llo _world*`* *where* * corresponds to word separation). 	|
+|`smoothingtemperature`	|double	|1	|`--smoothingtemperature 1.2`	|Y	|Smoothen the posterior distribution of acoustic model (for Seq2Seq criterion only)	|
+|`attentionthreshold`	|int	|`-infinity`	|`--attentionthreshold 30`	|Y	|Limit of the distance between the peak attenion locations on the encoded audio for 2 consequtive tokens (for Seq2Seq criterion only)	|
+
+### Parameters to optimize for beam-search decoder
+
+|Flags	|Flag Type	|Default Value	|Flag Example Value	|Description	|
+|:---:	|:---:	|:---:	|:---:	|:---:	|
+|`beamsize `	|int	|2500	|`--beamsize 100`	|The number of top hypothesis to preserve at each decoding step	|
+|`beamsizetoken`	|int	|250000	|`--beamsizetoken 10`	|The number of top by acoustic model scores tokens set to be considered at each decoding step	|
+|`beamthreashold`	|double	|25	|`--beamthreashold 15`	|Cut of hypothesis far away by the current score from the best hypothesis	|
+|`lmweight`	|double	|0	|`--lmweight 1.1`	|Language model weight to accumulate with acoustic model score	|
+|`wordscore`	|double	|0	|`--wordscore -0.2`	|Score to add when word finishes (lexicon-based beam search decoder only)	|
+|`eosscore`	|double	|0	|`--eosscore 0.5`	|Score to add when end of sentence is generated (for Seq2Seq criterion)	|
+|`silscore`	|double	|0	|`--silscore 0.5`	|Silence appearance score to add (for CTC/ASG models)	|
+|`unkscore`	|double	|`-infinity`	|`--unkscore 0.5`	|Unknown word appearance score to add (CTC/ASG with lexicon-based beam-search decoder)	|
+|`smearing`	|string: `none` / `max` / `logadd`	|`none`	|`--smearing none`	|Smearing procedure in case of lexicon-based beam-search decoder only	|
+
+## Template to run beam-search decoder
+
+We assume that saved `datadir`, `tokensdir` , `tokens` are stored with existing paths inside AM model (otherwise you should redefine their in the command line command). Also `criterion`, `wordseparator` and `usewordpiece` will be loaded from the model. To use saved previously **Emission Set** exchange `am` flag to the `emission_dir`
+
+```bash
+wav2letter/build/Decode \
+  --am path/to/train/am.bin \
+  --test path/to/test/list/file \  
+  --maxload 10 \
+  --nthread_decoder 2 \
+  --show \
+  --sholetters \
+  --lexicon path/to/the/lexicon/file \
+  --uselexicon [true, false] \
+  --lm path/to/lm/file \
+  --lm_type [kenlm, convlm] \
+  --decodertype [wrd, tkn] \
+  --beamsize 100 \
+  --tokenbeamsize 100 \
+  --beamthreashould 20 \ 
+  --lmweight 1 \
+  --wordscore 0 \
+  --eosscore 0 \
+  --silscore 0 \
+  --unkscore 0 \
+  --smearing max  
 ```
-<decode_cpp_binary> \
--lexicon "" \
--am <path/to/acoustic_model.bin> \
--lm <path/to/token_language_model.bin> \
--test <path/to/testset/> \
--sclite <path/to/save/logs/> \
--decodertype tkn \
--lmweight 4 \
--wordscore 2.2 \
--maxload 50 \
--beamsize 2500 \
--beamthreshold 100 \
--silweight -1 \
--nthread_decoder 8 \
--smearing max \
--show \
--showletters
+
+### Configuration file support
+
+One can simply put all the flags into file, for example (name of the file `decode.cfg`)
+
+```bash
+--am=path/to/train/am.bin 
+--test=/absolute/path/to/test/list/file 
+--maxload=10 
+--nthread_decoder=2 
+--show 
+--sholetters 
+--lexicon=path/to/the/lexicon/file 
+--uselexicon=true
+--lm=path/to/lm/file 
+--lm_type=kenlm
+--decodertype=wrd
+--beamsize=100 
+--tokenbeamsize=100 
+--beamthreashould=20 
 ```
 
-#### Seq2Seq + Token-LM
+and then run **Decode binary** with these flags (also one can add other flags in the command line)
+
+```bash
+wav2letter/build/Decode \
+  --flagsfile decode.cfg \
+  --lmweight 1 \
+  --wordscore 0 \
+  --eosscore 0 \
+  --silscore 0 \
+  --unkscore 0 \
+  --smearing max
 ```
-<decode_cpp_binary> \
--am <path/to/acoustic_model.bin> \
--emission_dir <path/to/emission_dir/> \
--lm <path/to/token_language_model.bin> \
--test <path/to/testset/> \
--sclite <path/to/save/logs/> \
--decodertype tkn \
--beamsize 80 \
--beamthreshold 7 \
--lmweight 1.0 \
--wordscore 2.0 \
--smoothingtemperature 1.0 \
--hardselection 1.5 \
--softselection 10.0 \
--attentionthreshold 30 \
--smearing max \
--show \
--showletters
-```
-
-#### Decoding with ConvLM
-To decode with ConvLM, all you need to add for the above commands are:
-* `-lmtype convlm`
-* `-lm_vocab <path/to/convlm_vocabulary_dict.txt>`
-* `-lm_memory 5000`
-
-`-lmtype`, whose default value is `kenlm`, is used to specify the type of LM.
-`-lm_vocab` specified a dictionary that was used to map tokens
-into indices in LM training. Its format is similar to `-tokens`
-where each line is a single token (char, word, word-piece, etc.) and the token
-index is exactly its line number.
-
-To efficiently decode with ConvLM, which is pretty expensive on running the
-forward pass, we design a dynamic cache to hold the probabilities over all the
-tokens given the candidates generated from the previous frame. This way, when we
-want to propose new candidates during beam search, we can easily check the
-cache for its pre-computed LM score. In other words, we only need to run the
-ConvLM forward pass in batch at the end of decoding each frame, when all the
-possible new candidates are gathered. Thus, the batching and caching can greatly
-reduce the number of the forward passes we need to run in total.
-
-Usually, the cache has size `beam size` x `number of classes in ConvLM` in main
-memory. If we cannot feed `beam size` samples to ConvLM in a single batch,
-`-lm_memory` is used to limit the size of input batch. `-lm_memory` is a integer
-which requires `input batch size` x `LM context size` < `-lm_memory`. For
-example, if the context size or receptive field of a ConvLM is 50, then
-no matter what the beam size is, we can only feed 100 samples in a single batch
-if `-lm_memory` is set to `5000`.
-
-[Coming soon: How to serialize ConvLM models trained in fairseq]
