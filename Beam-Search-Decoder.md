@@ -1,3 +1,24 @@
+- [Notation](#notation)
+- [Introduction](#introduction)
+- [Greedy Path](#greedy-path)
+- [Beam-search Decoders](#beam-search-decoders)
+  * [1. Beam-search Decoder Types](#1-beam-search-decoder-types)
+    + [1.1 Lexicon-based beam-search decoder (`uselexicon=true`)](#11-lexicon-based-beam-search-decoder---uselexicon-true--)
+    + [1.2 Lexicon-free beam-search decoder (`uselexicon=false`)](#12-lexicon-free-beam-search-decoder---uselexicon-false--)
+  * [2. Beam-search Optimization](#2-beam-search-optimization)
+  * [3. Language Model Incorporation](#3-language-model-incorporation)
+    + [3.1 Level of language model tokens](#31-level-of-language-model-tokens)
+    + [3.2 Types of language models](#32-types-of-language-models)
+  * [4. Distributed Decoding](#4-distributed-decoding)
+  * [5. Online beam-search decoding](#5-online-beam-search-decoding)
+- [Full list of flags related to the beam-search decoding](#full-list-of-flags-related-to-the-beam-search-decoding)
+  * [Beam-search decoder options to be specified (with examples)](#beam-search-decoder-options-to-be-specified--with-examples-)
+  * [Common flags](#common-flags)
+  * [Flags related to the beam-search algorithm](#flags-related-to-the-beam-search-algorithm)
+  * [Parameters to optimize for beam-search decoder](#parameters-to-optimize-for-beam-search-decoder)
+- [Template to run beam-search decoder](#template-to-run-beam-search-decoder)
+  * [Configuration file support](#configuration-file-support)
+
 ## Notation
 
 * AM - acoustic model
