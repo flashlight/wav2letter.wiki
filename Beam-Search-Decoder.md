@@ -220,7 +220,7 @@ wav2letter/build/Decode \
   --lexicon path/to/the/lexicon/file \
   --uselexicon [true, false] \
   --lm path/to/lm/file \
-  --lm_type [kenlm, convlm] \
+  --lmtype [kenlm, convlm] \
   --decodertype [wrd, tkn] \
   --beamsize 100 \
   --tokenbeamsize 100 \
@@ -247,7 +247,7 @@ One can simply put all the flags into file, for example (name of the file `decod
 --lexicon=path/to/the/lexicon/file 
 --uselexicon=true
 --lm=path/to/lm/file 
---lm_type=kenlm
+--lmtype=kenlm
 --decodertype=wrd
 --beamsize=100 
 --tokenbeamsize=100 
