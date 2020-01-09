@@ -149,7 +149,7 @@ Decoders, except Seq2Seq decoder, are now supporting online decoding. It consume
 |`lmweight`	|*V*	|*V*	|*V*	|*V*	|
 |`beamsize `	|*V*	|*V*	|*V*	|*V*	|
 |`beamsizetoken`	|*V*	|*V*	|*V*	|*V*	|
-|`beamthreashold`	|*V*	|*V*	|*V*	|*V*	|
+|`beamthreshold`	|*V*	|*V*	|*V*	|*V*	|
 |`uselexicon`	|`true`	| `true`	|`false`	|`false`	|
 |`lexicon`	|`path/to/the/lexicon/file`	|`path/to/the/lexicon/file`	|`''`	| `''`	|
 |`smearing`	|`none` / `max` / `logadd`	|`none` / `max` / `logadd`	|X	|X	|
@@ -197,7 +197,7 @@ Decoders, except Seq2Seq decoder, are now supporting online decoding. It consume
 |:---:	|:---:	|:---:	|:---:	|:---:	|
 |`beamsize `	|int	|2500	|`--beamsize 100`	|The number of top hypothesis to preserve at each decoding step	|
 |`beamsizetoken`	|int	|250000	|`--beamsizetoken 10`	|The number of top by acoustic model scores tokens set to be considered at each decoding step	|
-|`beamthreashold`	|double	|25	|`--beamthreashold 15`	|Cut of hypothesis far away by the current score from the best hypothesis	|
+|`beamthreshold`	|double	|25	|`--beamthreshold 15`	|Cut of hypothesis far away by the current score from the best hypothesis	|
 |`lmweight`	|double	|0	|`--lmweight 1.1`	|Language model weight to accumulate with acoustic model score	|
 |`wordscore`	|double	|0	|`--wordscore -0.2`	|Score to add when word finishes (lexicon-based beam search decoder only)	|
 |`eosscore`	|double	|0	|`--eosscore 0.5`	|Score to add when end of sentence is generated (for Seq2Seq criterion)	|
@@ -223,7 +223,7 @@ wav2letter/build/Decode \
   --lmtype [kenlm, convlm] \
   --decodertype [wrd, tkn] \
   --beamsize 100 \
-  --tokenbeamsize 100 \
+  --beamsizetoken 100 \
   --beamthreashould 20 \ 
   --lmweight 1 \
   --wordscore 0 \
@@ -250,8 +250,8 @@ One can simply put all the flags into file, for example (name of the file `decod
 --lmtype=kenlm
 --decodertype=wrd
 --beamsize=100 
---tokenbeamsize=100 
---beamthreashould=20 
+--beamsizetoken=100 
+--beamthreshold=20 
 ```
 
 and then run **Decode binary** with these flags (also one can add other flags in the command line)
