@@ -26,6 +26,6 @@
 </details>
 
 <details>
-    <summary><b>Inference</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference'>Inference Pipeline</a><br/>
+    <summary><b>Inference Framework</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework'>Inference Framework</a><br/>
 </details>
