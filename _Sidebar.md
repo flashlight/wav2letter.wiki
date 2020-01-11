@@ -11,7 +11,9 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data preparation</a> <br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing architecture files</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train a model</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed training</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed training</a>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference'>Inference</a><br/>
+
 </details>
 
 <details>
