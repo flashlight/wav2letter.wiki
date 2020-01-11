@@ -12,8 +12,6 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing architecture files</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train a model</a><br/>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed training</a>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference'>Inference</a><br/>
-
 </details>
 
 <details>
@@ -27,3 +25,7 @@
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Docs</a><br/>
 </details>
 
+<details>
+    <summary><b>Inference</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference'>Inference Pipeline</a><br/>
+</details>
