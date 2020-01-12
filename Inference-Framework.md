@@ -220,10 +220,22 @@ The supplied examples can be used directly to quickly bootstrap a demo. There ar
 - simple_wav2letter_example can by used to quickly transcribe a single audio file.
 - multithreaded_wav2letter_example can by used to quickly transcribe many audio files.
  
+
+Download the example module from AWS S3
  
 ```Shell Session
-ls examples/model/
-serializedMelFetureModule.bin
+~$>ls -sh ~/model/
+total 270M
+254M acoustic_model.bin  
+1.0K arch.txt	 
+512 decoder_options.json   
+512 feature_extractor.bin   
+13M language_model.bin	
+4.0M lexicon.txt   
+82K tokens.txt
+```
+
+avidov@devfair0325:~/wav2letter/build$
  
 ~:> ls audio
 sample0001.wav  sample0002.wav  sample0003.wav
@@ -256,20 +268,22 @@ audio/sample0003.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 b
 ~/build:> cmake W2L_BUILD_LIBRARIES_ONLY..
 ~/build:> make -j$(nproc)
 ...
- 
-ddd
+
  
  
 The examples come packed with a serilized Mel feature extraction model.
 ```Shell Session
-ls examples/model/
-serializedMelFetureModule.bin
+wget https://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/
+
+ls -sh ~/model/
+total 270M
+254M acoustic_model.bin  1.0K arch.txt	 512 decoder_options.json   512 feature_extractor.bin   13M language_model.bin	4.0M lexicon.txt   82K tokens.txt
+avidov@devfair0325:~/wav2letter/build$
 ```
  
-hh
  
  
-...Shell Session
+```Shell Session
 ~/wav2letter/build:> ../src/inference/examples/multithreaded_wav2letter_example \
   --input_audio_file_of_paths=~/input_files_paths.txt
   --output_files_base_path=~/audio/output --lexicon_file=~/lexicon.txt
