@@ -234,6 +234,13 @@ total 270M
 4.0M lexicon.txt   
 82K tokens.txt
 ```
+Download audio samples from
+
+```Shell Session
+~$> wget -qO- http://www.openslr.org/resources/12/train-clean-100.tar.gz | tar xvz
+~$> wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
+~$> wget -qO- http://www.openslr.org/resources/12/test-clean.tar.gz | tar 
+```
 
 avidov@devfair0325:~/wav2letter/build$
  
