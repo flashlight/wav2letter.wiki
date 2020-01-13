@@ -58,7 +58,7 @@ audio/sample0003.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 b
 ~/> cd wav2letter
 ~/wav2letter:> mkdir build
 ~/wav2letter/build:> cd build
-~/wav2letter/build:> cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/usr  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON DW2L_INFERENCE_BACKEND=fbgemm 
+~/wav2letter/build:> cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/usr  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON
 ~/wav2letter/build:> cmake W2L_BUILD_LIBRARIES_ONLY.
 ~/wav2letter/build:> make -j$(nproc)
 ...
