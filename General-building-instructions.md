@@ -12,6 +12,7 @@
 | W2L_BUILD_RECIPES        | ON, OFF             | ON            |
 | W2L_BUILD_SCRIPTS        | ON, OFF             | OFF           |
 | W2L_BUILD_TOOLS          | ON, OFF             | OFF           |
+| W2L_BUILD_INFERENCE      | ON, OFF             | ON
 | CMAKE_BUILD_TYPE         | <CMake build types> | Debug         |
 
 ## General Build Instructions
