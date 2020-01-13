@@ -1,1 +1,1 @@
-Welcome to the official documentation page for wav2letter++, a high performance ASR framework to facilitate research in end-to-end models for speech recognition. Please navigate to your desired option in the sidebar.
+Welcome to the official documentation page for [wav2letter++](https://github.com/facebookresearch/wav2letter/), a high performance ASR framework to facilitate research in end-to-end models for speech recognition. Please navigate to your desired option in the sidebar.
