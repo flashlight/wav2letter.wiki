@@ -16,7 +16,6 @@
  * [IOBuffer](#iobuffer)
  * [Memory Manager](#memory-manager)
  * [Flexible Backend](#flexible-backend)
- * [Examples](#examples)
 - [Code Example](#code-example)
  * [Create a simple module](#create-a-simple-module)
  * [Assemble Complex Modules](#assemble-complex-modules)
