@@ -79,44 +79,37 @@ avidov@devfair0325:~/wav2letter/build$
 ```Shell Session
 ~/wav2letter/build:> ../src/inference/examples/multithreaded_wav2letter_example \
   --input_audio_file_of_paths=~/input_files_paths.txt
-  --output_files_base_path=~/audio/output --lexicon_file=~/lexicon.txt
-```
- 
-```
-$>cat audio.wav | simple_wav2letter_example --input_audio_file="" --lexicon_file=/home/avidov/lexicon.txt
- 
+  --output_files_base_path=~/audio/output --input_files_base_path=$HOME/model
 Started features model file loading ...
-Completed features model file loading elapsed time=25737microseconds
- 
+Completed features model file loading elapsed time=35445microseconds
+
 Started acoustic model file loading ...
-Completed acoustic model file loading elapsed time=2783milliseconds
- 
+Completed acoustic model file loading elapsed time=1212milliseconds
+
 Started tokens file loading ...
-Completed tokens file loading elapsed time=4650microseconds
- 
+Completed tokens file loading elapsed time=555microseconds
+
 Tokens loaded - 9998 tokens
+Started decoder options file loading ...
+Completed decoder options file loading elapsed time=30microseconds
+
 Started create decoder ...
 [Letters] 9998 tokens loaded.
 [Words] 200001 words loaded.
-Completed create decoder elapsed time=19625milliseconds
- 
+Completed create decoder elapsed time=688milliseconds
+
 Started converting audio input from stdin to text... ...
 Creating LexiconDecoder instance.
 #start (msec), end(msec), transcription
 1000,2000,
-2000,3000,uncle julia said
-3000,4000,and auntie
-4000,5000,helen can't to finish
-5000,6000,my toilet
-6000,7000,while they were making theirs
-7000,8000,
-8000,9000,there now
-9000,10000,you have nothing to complain
-10000,11000,of in the way of
-11000,12000,looks she remarked at
-11601.1,12202.1,the completion
-11601.1,11601.1,of the ceremony
-Completed converting audio input from stdin to text... elapsed time=2395milliseconds
+2000,3000,it might
+3000,4000,just as well be
+4000,5000,some one else's
+5000,6000,wedding
+6000,7000,so unimportant
+7000,8000,is the part which i am
+7471.06,7942.12,set to play in it
+Completed converting audio input from stdin to text... elapsed time=1286milliseconds
 ```
  
 multithreaded_wav2letter_example translates any number of audio files to equivalent text:
