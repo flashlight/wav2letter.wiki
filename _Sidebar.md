@@ -27,5 +27,7 @@
 
 <details>
     <summary><b>Inference Framework</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework'>Inference Framework</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework'>Inference Framework</a>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Run-Examples'>Inference Framework</a>
+<br/>
 </details>
