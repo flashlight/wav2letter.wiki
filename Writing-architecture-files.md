@@ -177,5 +177,11 @@ where `scale` is the value by which the final output is multiplied (`(x + f(x)) 
 
 **w2l::TDSBlock**
 ```
-TDS [input channels] [kernel width] [input width] [drop prob <OPTIONAL, DEFAULT=0>] [output channels <OPTIONAL, DEFAULT=0>]
+TDS [inputChannels] [kernelWidth] [inputWidth] [dropoutProb <OPTIONAL, DEFAULT=0>] [innerLinearDim <OPTIONAL, DEFAULT=0>] [rightPadding <OPTIONAL, DEFAULT=-1>] [lNormIncludeTime <OPTIONAL, DEFAULT=True>] 
+```
+Description of these params can be found [here](https://git.io/Jvfhk)
+
+**fl::PADDING**
+```
+PD [value] [kernelWidth] [dim0PadBefore] [dim0PadAfter] [dim1PadBefore <OPTIONAL, DEFAULT=0>] [dim1PadAfter <OPTIONAL, DEFAULT=0>] [dim2PadBefore <OPTIONAL, DEFAULT=0>] [dim2PadAfter <OPTIONAL, DEFAULT=0>] [dim3PadBefore <OPTIONAL, DEFAULT=0>] [dim3PadAfter <OPTIONAL, DEFAULT=0>]
 ```
