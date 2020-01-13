@@ -2,16 +2,16 @@
 <details>
     <summary><b>Installation</b></summary>
     <a href='https://github.com/facebookresearch/wav2letter/wiki/Dependencies'>Dependencies</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/General-building-instructions'>General building instructions</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Running-with-Docker'>Building and running with docker</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/General-building-instructions'>Build Instructions</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Running-with-Docker'>Running With Docker</a><br/>
 </details>
 
 <details>
     <summary><b>Training</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data preparation</a> <br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing architecture files</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train a model</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed training</a>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data Preparation</a> <br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing Architecture Files</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train A Model</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed Training</a <br/>
 </details>
 
 <details>
@@ -20,9 +20,9 @@
 </details>
 
 <details>
-    <summary><b>Python bindings</b></summary>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Python-bindings'>Building python bindings</a><br/>
-    <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Docs</a><br/>
+    <summary><b>Python Bindings</b></summary>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Python-bindings'>Building Python Bindings</a><br/>
+    <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Python API</a><br/>
 </details>
 
 <details>
