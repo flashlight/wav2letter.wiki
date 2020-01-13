@@ -1,4 +1,4 @@
-##### Table of Contents<br/>
+#### Table of Contents<br/>
 [**Home**](https://github.com/facebookresearch/wav2letter/wiki)
 <details>
     <summary><b>Installation</b></summary>
