@@ -2,8 +2,8 @@
  
 The supplied examples can be used directly to quickly bootstrap a demo. There are two executables:
 
-- simple_wav2letter_example can by used to quickly transcribe a single audio file.
-- multithreaded_wav2letter_example can by used to quickly transcribe many audio files.
+- `simple_streaming_asr_example` can by used to quickly transcribe a single audio file.
+- `Multithreaded_streaming_asr_example` can by used to quickly transcribe many audio files.
  
 
 Download the example trained models from AWS S3
@@ -39,8 +39,8 @@ We should have 2703 audio files.
 ~/audio$> wc -l LibriSpeech-dev-clean-wav.lst
 2703 LibriSpeech-dev-clean-wav.lst
 ```
-## simple_wav2letter_example
-simple_wav2letter_example can be used as a unix pipe to dump translation for a wav stream.
+## Simple Streaming Asr Example
+`simple_streaming_asr_example` can be used as a unix pipe to dump translation for a wav stream.
 
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
@@ -104,9 +104,9 @@ It can also transcribe a single file by directly pointing to it:
 Completed converting audio input file=/private/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
 ```
 
-## multithreaded_streaming_asr_example
+## Multithreaded Streaming Asr Example
 
-multithreaded_streaming_asr_example can convert a large list of audio files using multiple threads.
+`Multithreaded_streaming_asr_example` can convert a large list of audio files using multiple threads.
 
 ```Shell Session
 ~/wav2letter/build:> mkdir ~/audio/LibriSpeech-dev-clean-transcribed
