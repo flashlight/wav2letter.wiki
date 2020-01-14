@@ -1,4 +1,4 @@
-# Examples
+# Tutorial of running the examples
  
 The supplied examples can be used directly to quickly bootstrap a demo. There are two executables:
 
@@ -109,61 +109,16 @@ Completed converting audio input file=/private/home/avidov/audio/LibriSpeech/dev
 multithreaded_streaming_asr_example can convert a large list of audio files using multiple threads.
 
 ```Shell Session
+~/wav2letter/build:> mkdir ~/audio/LibriSpeech-dev-clean-transcribed
 ~/wav2letter/build$> make multithreaded_streaming_asr_example
-~/wav2letter/build$ inference/inference/examples/multithreaded_streaming_asr_example \ 
-         --input_files_base_path ~/model                                             \
-         --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav.lst           \
-         --max_num_threads $(nproc)
+~/wav2letter/build:> inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path=$HOME/model --max_num_threads $(nproc)
+...
+audioFileToWordsFile() processing 2699/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0033.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0033.flac.wav.txt
+audioFileToWordsFile() processing 2700/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0016.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0016.flac.wav.txt
+audioFileToWordsFile() processing 2701/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0015.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0015.flac.wav.txt
+audioFileToWordsFile() processing 2702/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0027.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0027.flac.wav.txt
+audioFileToWordsFile() processing 2703/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0043.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0043.flac.wav.txt
+exit ThreadPool::~ThreadPool()
+Completed converting audio input files to text elapsed time=85610 microseconds
 ```
  
-
-The examples come packed with a serilized Mel feature extraction model.
-```Shell Session
-wget https://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/
-
-ls -sh ~/model/
-total 270M
-254M acoustic_model.bin  1.0K arch.txt	 512 decoder_options.json   512 feature_extractor.bin   13M language_model.bin	4.0M lexicon.txt   82K tokens.txt
-avidov@devfair0325:~/wav2letter/build$
-```
-
- 
- 
- 
-```Shell Session
-~/wav2letter/build:> ../src/inference/examples/multithreaded_wav2letter_example \
-  --input_audio_file_of_paths=~/input_files_paths.txt
-  --output_files_base_path=~/audio/output --input_files_base_path=$HOME/model
-Started features model file loading ...
-Completed features model file loading elapsed time=35445microseconds
-
-Started acoustic model file loading ...
-Completed acoustic model file loading elapsed time=1212milliseconds
-
-Started tokens file loading ...
-Completed tokens file loading elapsed time=555microseconds
-
-Tokens loaded - 9998 tokens
-Started decoder options file loading ...
-Completed decoder options file loading elapsed time=30microseconds
-
-Started create decoder ...
-[Letters] 9998 tokens loaded.
-[Words] 200001 words loaded.
-Completed create decoder elapsed time=688milliseconds
-
-Started converting audio input from stdin to text... ...
-Creating LexiconDecoder instance.
-#start (msec), end(msec), transcription
-1000,2000,
-2000,3000,it might
-3000,4000,just as well be
-4000,5000,some one else's
-5000,6000,wedding
-6000,7000,so unimportant
-7000,8000,is the part which i am
-7471.06,7942.12,set to play in it
-Completed converting audio input from stdin to text... elapsed time=1286milliseconds
-```
- 
-multithreaded_wav2letter_example translates any number of audio files to equivalent text:
