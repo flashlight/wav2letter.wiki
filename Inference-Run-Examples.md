@@ -44,15 +44,61 @@ simple_wav2letter_example can be used as a unix pipe to dump translation for a w
 ~/wav2letter/build$> make simple_streaming_asr_example
 ~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0077.flac.wav | \
       inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
+avidov@devfair0325:~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
+Started features model file loading ...
+Completed features model file loading elapsed time=46557 microseconds
 
+Started acoustic model file loading ...
+Completed acoustic model file loading elapsed time=2058 milliseconds
+
+Started tokens file loading ...
+Completed tokens file loading elapsed time=1318 microseconds
+
+Tokens loaded - 9998 tokens
+Started decoder options file loading ...
+Completed decoder options file loading elapsed time=388 microseconds
+
+Started create decoder ...
+[Letters] 9998 tokens loaded.
+[Words] 200001 words loaded.
+Completed create decoder elapsed time=884 milliseconds
+
+Started converting audio input from stdin to text... ...
+Creating LexiconDecoder instance.
+#start (msec), end(msec), transcription
+0,1000,
+1000,2000,he was out of his
+2000,3000,mind with something
+3000,4000,he overheard about eating
+4000,5000,people's flesh
+5000,6000,and drinking blood
+6000,7000,what's the good of
+7000,7315,of talking like that
+Completed converting audio input from stdin to text... elapsed time=1302 milliseconds
+```
+
+We can verify the transcription quality by inspecting the audio's file transcription.
+
+```Shell Session
+:~/wav2letter/build$ grep 0070 ~/audio/LibriSpeech/dev-clean/777/126732/777-126732.trans.txt
+777-126732-0070 HE WAS OUT OF HIS MIND WITH SOMETHING HE OVERHEARD ABOUT EATING PEOPLE'S FLESH AND DRINKING BLOOD WHAT'S THE GOOD OF TALKING LIKE THAT
 ```
 
 It can also transcribe a single file by directly pointing to it:
+
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
-~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0077.flac.wav | \
-      inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
-
+~/wav2letter/build$> inference/inference/examples/simple_streaming_asr_example \
+      --input_files_base_path ~/model                                          \
+      --input_audio_file ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav
+...
+#start (msec), end(msec), transcription
+0,1000,
+1000,2000,i wish he
+2000,3000,had never been to school
+3000,4000,missus
+4000,4260,began again brusquely
+Completed converting audio input file=/private/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
 ```
 
 ## multithreaded_streaming_asr_example
