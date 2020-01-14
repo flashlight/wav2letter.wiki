@@ -3,7 +3,7 @@
 The supplied examples can be used directly to quickly bootstrap a demo. There are two executables:
 
 - `simple_streaming_asr_example` can by used to quickly transcribe a single audio file.
-- `Multithreaded_streaming_asr_example` can by used to quickly transcribe many audio files.
+- `multithreaded_streaming_asr_example` can by used to quickly transcribe many audio files.
  
 
 Download the example trained models from AWS S3
@@ -106,7 +106,7 @@ Completed converting audio input file=/private/home/avidov/audio/LibriSpeech/dev
 
 ## Multithreaded Streaming Asr Example
 
-`Multithreaded_streaming_asr_example` can convert a large list of audio files using multiple threads.
+`multithreaded_streaming_asr_example` can convert a large list of audio files using multiple threads.
 
 ```Shell Session
 ~/wav2letter/build:> mkdir ~/audio/LibriSpeech-dev-clean-transcribed
