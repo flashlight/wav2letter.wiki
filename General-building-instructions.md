@@ -12,8 +12,15 @@
 | W2L_BUILD_RECIPES        | ON, OFF             | ON            |
 | W2L_BUILD_SCRIPTS        | ON, OFF             | OFF           |
 | W2L_BUILD_TOOLS          | ON, OFF             | OFF           |
-| W2L_BUILD_INFERENCE      | ON, OFF             | ON
 | CMAKE_BUILD_TYPE         | <CMake build types> | Debug         |
+
+### Inference Pipeline Options
+| Option                       | Configuration       | Default Value |
+|------------------------------|---------------------|---------------|
+| W2L_BUILD_INFERENCE          | ON, OFF             | OFF            |
+| W2L_INFERENCE_BUILD_TESTS    | ON, OFF             | ON            |
+| W2L_INFERENCE_BUILD_EXAMPLES | ON, OFF             | ON            |
+| W2L_INFERENCE_BACKEND        | [fbgemm,]           | fbgemm        |
 
 ## General Build Instructions
 Once you have [the needed dependencies](https://github.com/facebookresearch/wav2letter/wiki/Dependencies) installed, clone the repository:
