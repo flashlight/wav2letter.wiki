@@ -6,7 +6,7 @@ The supplied examples can be used directly to quickly bootstrap a demo. There ar
 - `multithreaded_streaming_asr_example` can by used to quickly transcribe many audio files.
  
 
-Download the example trained models from AWS S3
+#### Download the example trained models from AWS S3
  
 ```Shell Session
 ~$> mkdir model
@@ -24,7 +24,7 @@ total 270M
 82K tokens.txt
 ```
 
-Download LibriSpeech audio samples from openslr.org
+#### Download LibriSpeech audio samples from openslr.org
 
 ```Shell Session
 ~$> mkdir audio
@@ -39,6 +39,26 @@ We should have 2703 audio files.
 ~/audio$> wc -l LibriSpeech-dev-clean-wav.lst
 2703 LibriSpeech-dev-clean-wav.lst
 ```
+#### Download and build wav2letter-inference
+
+Download and build [kenlm](https://github.com/kpu/kenlm)
+```Shell Session
+~/$> git clone https://github.com/kpu/kenlm.git
+~/$> cd kenlm
+~/kenlm> mkdir build
+~/kenlm/build$> cmake .. 
+~/kenlm/build$> make -j $(nproc)
+```
+
+Download and build [wav2letter-inference](https://github.com/facebookresearch/wav2letter/tree/master/inference)
+
+```Shell Session
+~/$> git clone https://github.com/facebookresearch/wav2letter.git
+~/$> cd wav2letter
+~/wav2letter$> mkdir build
+~/wav2letter/build$> KENLM_ROOT_DIR=~/kenlm/build cmake .. -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON 
+```
+
 ## Simple Streaming Asr Example
 `simple_streaming_asr_example` can be used as a unix pipe to dump translation for a wav stream.
 
