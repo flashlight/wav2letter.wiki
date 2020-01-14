@@ -29,9 +29,9 @@ Download LibriSpeech audio samples from openslr.org
 ```Shell Session
 ~$> mkdir audio
 ~$> cd audio
-~/audio$>  wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
+~/audio$> wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
 ~/audio$> find LibriSpeech/dev-clean -type f -name "*.flac" -exec echo sox {} {}".wav"  \;
-~/audio$ find LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav.lst
+~/audio$> find LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav.lst
 ```
 We should have 2703 audio files.
 
@@ -44,9 +44,10 @@ simple_wav2letter_example can be used as a unix pipe to dump translation for a w
 
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
-~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0077.flac.wav | \
-      inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
-avidov@devfair0325:~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
+~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | \
+      inference/inference/examples/simple_streaming_asr_example \
+         --input_files_base_path ~/model
+
 Started features model file loading ...
 Completed features model file loading elapsed time=46557 microseconds
 
