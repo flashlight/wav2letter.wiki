@@ -80,10 +80,12 @@ Creating LexiconDecoder instance.
 Completed converting audio input from stdin to text... elapsed time=1302 milliseconds
 ```
 
-We can verify the transcription quality by inspecting the audio's file transcription.
+We can verify the transcription quality by inspecting the audio's file transcription. We find the transcription by
+the file number. It is 0070 is this case.
+~/audio/LibriSpeech/dev-clean/777/126732/777-126732-**0070**.flac.wav 
 
 ```Shell Session
-:~/wav2letter/build$ grep 0070 ~/audio/LibriSpeech/dev-clean/777/126732/777-126732.trans.txt
+~/wav2letter/build$> grep 0070 ~/audio/LibriSpeech/dev-clean/777/126732/777-126732.trans.txt
 777-126732-0070 HE WAS OUT OF HIS MIND WITH SOMETHING HE OVERHEARD ABOUT EATING PEOPLE'S FLESH AND DRINKING BLOOD WHAT'S THE GOOD OF TALKING LIKE THAT
 ```
 
@@ -91,9 +93,7 @@ It can also transcribe a single file by directly pointing to it:
 
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
-~/wav2letter/build$> inference/inference/examples/simple_streaming_asr_example \
-      --input_files_base_path ~/model                                          \
-      --input_audio_file ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav
+~/wav2letter/build$> inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model --input_audio_file ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav
 ...
 #start (msec), end(msec), transcription
 0,1000,
