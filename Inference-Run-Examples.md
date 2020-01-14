@@ -12,7 +12,7 @@ Download the example module from AWS S3
 ~$> mkdir model
 for f in acoustic_model.bin arch.txt decoder_options.json feature_extractor.bin language_model.bin lexicon.txt tokens.txt ; do wget http://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/${f} ; done
 
-~$>ls -sh ~/model/
+~/model$>ls -sh
 total 270M
 254M acoustic_model.bin  
 1.0K arch.txt	 
@@ -25,7 +25,10 @@ total 270M
 Download audio samples from
 
 ```Shell Session
-~$> wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
+~$> mkdir audio
+~$> cd audio
+~/audio$>  wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
+~/audio$> find LibriSpeech/dev-clean -type f -name "*.flac" -exec echo sox {} {}".wav"  \;
 
 ```
 
