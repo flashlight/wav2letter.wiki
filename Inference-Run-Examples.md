@@ -6,10 +6,11 @@ The supplied examples can be used directly to quickly bootstrap a demo. There ar
 - multithreaded_wav2letter_example can by used to quickly transcribe many audio files.
  
 
-Download the example module from AWS S3
+Download the example trained models from AWS S3
  
 ```Shell Session
 ~$> mkdir model
+~$> cd model
 for f in acoustic_model.bin arch.txt decoder_options.json feature_extractor.bin language_model.bin lexicon.txt tokens.txt ; do wget http://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/${f} ; done
 
 ~/model$>ls -sh
@@ -22,7 +23,8 @@ total 270M
 4.0M lexicon.txt   
 82K tokens.txt
 ```
-Download audio samples from
+
+Download LibriSpeech audio samples from openslr.org
 
 ```Shell Session
 ~$> mkdir audio
