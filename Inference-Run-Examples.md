@@ -64,9 +64,7 @@ Download and build [wav2letter-inference](https://github.com/facebookresearch/wa
 
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
-~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | \
-      inference/inference/examples/simple_streaming_asr_example \
-         --input_files_base_path ~/model
+~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
 
 Started features model file loading ...
 Completed features model file loading elapsed time=46557 microseconds
