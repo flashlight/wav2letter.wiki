@@ -78,7 +78,7 @@ Download and build [wav2letter-inference](https://github.com/facebookresearch/wa
 [simple_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/SimpleStreamingASRExample.cpp) can be used as a unix pipe to dump translation for a wav stream.
 
 ```Shell Session
-~/wav2letter/build$> make simple_streaming_asr_example
+~/wav2letter/build$> make simple_streaming_asr_example -j $(nproc)
 ~/wav2letter/build$ cat ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model
 
 Started features model file loading ...
@@ -126,7 +126,7 @@ The file number is **0070**
 It can also transcribe a single file by directly pointing to it:
 
 ```Shell Session
-~/wav2letter/build$> make simple_streaming_asr_example
+~/wav2letter/build$> make simple_streaming_asr_example -j $(nproc)
 ~/wav2letter/build$> inference/inference/examples/simple_streaming_asr_example --input_files_base_path ~/model --input_audio_file ~/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav
 ...
 #start (msec), end(msec), transcription
@@ -151,7 +151,7 @@ Now let's run wav2letter on the entire list.
 
 ```Shell Session
 ~/wav2letter/build:> mkdir ~/audio/LibriSpeech-dev-clean-transcribed
-~/wav2letter/build$> make multithreaded_streaming_asr_example
+~/wav2letter/build$> make multithreaded_streaming_asr_example -j $(nproc)
 
 ~/wav2letter/build$ inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav-50-files.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path ~/model --max_num_threads $(nproc)
 
