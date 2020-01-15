@@ -1,4 +1,15 @@
 # Tutorial of running the examples
+
+## Table of content
+
+- [Download the example trained models from AWS S3](#download-the-example-trained-models-from-aws-s3)
+- [Download LibriSpeech audio samples from openslr.org](#download-librispeech-audio-samples-from-openslrorg)
+- [Download and build wav2letter-inference](#download-and-build-wav2letter-inference)
+- [Simple Streaming Asr Example](#simple-streaming-asr-example)
+- [Examine the transcription quality](#examine-the-transcription-quality)
+- [Multithreaded Streaming Asr Example](#multithreaded-streaming-asr-example)
+
+## Tutorial
  
 The supplied examples can be used directly to quickly bootstrap a demo. There are two executables and two libraries. One executable is convenient for transcribing a single audio file or stream. The other is convenient for transcribing a large number of audio files.  
 
@@ -102,9 +113,10 @@ Creating LexiconDecoder instance.
 Completed converting audio input from stdin to text... elapsed time=1302 milliseconds
 ```
 
-We can verify the transcription quality by inspecting the audio's file transcription. We find the transcription by
-the file number. It is 0070 is this case.
-~/audio/LibriSpeech/dev-clean/777/126732/777-126732-**0070**.flac.wav 
+####  Examine the transcription quality
+
+We can exmin the transcription quality by inspecting the audio's file transcription. We find the transcription by the file number. For example for the file:`~/audio/LibriSpeech/dev-clean/777/126732/777-126732-`**0070**`.flac.wav`
+The file number is **0070**
 
 ```Shell Session
 ~/wav2letter/build$> grep 0070 ~/audio/LibriSpeech/dev-clean/777/126732/777-126732.trans.txt
@@ -175,6 +187,8 @@ Completed converting audio input files to text elapsed time=18648 milliseconds
 Completed create decoder elapsed time=908 milliseconds
 ```
  
+
+
 
 
 
