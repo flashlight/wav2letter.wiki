@@ -1,10 +1,14 @@
 # Tutorial of running the examples
  
-The supplied examples can be used directly to quickly bootstrap a demo. There are two executables:
+The supplied examples can be used directly to quickly bootstrap a demo. There are two executables and two libraries. One executable is convenient for transcribing a single audio file or stream. The other is convenient for transcribing a large number of audio files.  
 
-- `simple_streaming_asr_example` can by used to quickly transcribe a single audio file.
-- `multithreaded_streaming_asr_example` can by used to quickly transcribe many audio files.
- 
+- [simple_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/SimpleStreamingASRExample.cpp) can by used to quickly transcribe a single audio file.
+- [multithreaded_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/MultithreadedStreamingASRExample.cpp) can by used to quickly transcribe many audio files.
+
+The two libraries are useful for bootstrapping your own executables. 
+- [AudioToWords](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/AudioToWords.h) has convenient functions to transcribe an audio file or audio stream. 
+- [examples/Util.h](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/Util.h) has utilites to read input from any stream into the inference pipeline. It also has a TimeElapsedReporter a scooped performance measurement utility. 
+
 
 #### Download the example trained models from AWS S3
  
@@ -31,7 +35,7 @@ total 270M
 ~$> cd audio
 ~/audio$> wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
 ~/audio$> find LibriSpeech/dev-clean -type f -name "*.flac" -exec echo sox {} {}".wav"  \;
-~/audio$> find LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav.lst
+~/audio$> find "$(pwd)" LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav-all.lst
 ```
 We should have 2703 audio files.
 
@@ -60,7 +64,7 @@ Download and build [wav2letter-inference](https://github.com/facebookresearch/wa
 ```
 
 ## Simple Streaming Asr Example
-`simple_streaming_asr_example` can be used as a unix pipe to dump translation for a wav stream.
+[simple_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/SimpleStreamingASRExample.cpp) can be used as a unix pipe to dump translation for a wav stream.
 
 ```Shell Session
 ~/wav2letter/build$> make simple_streaming_asr_example
@@ -119,24 +123,60 @@ It can also transcribe a single file by directly pointing to it:
 2000,3000,had never been to school
 3000,4000,missus
 4000,4260,began again brusquely
-Completed converting audio input file=/private/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
+Completed converting audio input file=/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
 ```
 
 ## Multithreaded Streaming Asr Example
 
-`multithreaded_streaming_asr_example` can convert a large list of audio files using multiple threads.
+[multithreaded_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/MultithreadedStreamingASRExample.cpp) can convert a large list of audio files using multiple threads.
+
+For running this exeample quickly on a laptop we can start with a smaller number of files. Here we preapre a audio file list with 50 files.
+```Shell Session
+~/wav2letter/build$>head -50 ~/audio/LibriSpeech-dev-clean-wav-all.lst > ~/audio/LibriSpeech-dev-clean-wav-50-files.lst
+```
+
+Now let's run wav2letter on the entire list.
 
 ```Shell Session
 ~/wav2letter/build:> mkdir ~/audio/LibriSpeech-dev-clean-transcribed
 ~/wav2letter/build$> make multithreaded_streaming_asr_example
+
+~/wav2letter/build$ inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav-50-files.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path ~/model --max_num_threads $(nproc)
+
+
 ~/wav2letter/build:> inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path=$HOME/model --max_num_threads $(nproc)
 ...
-audioFileToWordsFile() processing 2699/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0033.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0033.flac.wav.txt
-audioFileToWordsFile() processing 2700/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0016.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0016.flac.wav.txt
-audioFileToWordsFile() processing 2701/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0015.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0015.flac.wav.txt
-audioFileToWordsFile() processing 2702/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0027.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0027.flac.wav.txt
-audioFileToWordsFile() processing 2703/2703 input=/private/home/avidov/model/LibriSpeech/dev-clean/3853/163249/3853-163249-0043.flac.wav output=/private/home/avidov/audio/LibriSpeech-dev-clean-transcribed/3853-163249-0043.flac.wav.txt
-exit ThreadPool::~ThreadPool()
-Completed converting audio input files to text elapsed time=85610 microseconds
+Will process 50 files.
+Started features model file loading ...
+Completed features model file loading elapsed time=44232 microseconds
+
+Started acoustic model file loading ...
+Completed acoustic model file loading elapsed time=2205 milliseconds
+
+Started tokens file loading ...
+Completed tokens file loading elapsed time=1521 microseconds
+
+Tokens loaded - 9998 tokens
+Started decoder options file loading ...
+Completed decoder options file loading elapsed time=342 microseconds
+
+Started create decoder ...
+[Letters] 9998 tokens loaded.
+[Words] 200001 words loaded.
+Completed create decoder elapsed time=804 milliseconds
+
+Started converting audio input files to text ...
+Creating thread pool with 80 threads.
+audioFileToWordsFile() processing audioFileToWordsFile() processing 1/50 input=2//home/avidov/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0005.flac.wav50 output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0005.flac.wav.txt
+audioFileToWordsFile() processing audioFileToWordsFile() processing 4/50 input=/home/avidov/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0006.flac.wav output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0006.flac.wav.txt
+audioFileToWordsFile() processing 50/50 input=/home/avidov/audio/LibriSpeech/dev-clean/2277/149897/2277-149897-0004.flac.wav output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149897-0004.flac.wav.txt
+...
+Completed converting audio input files to text elapsed time=18648 milliseconds
+Completed create decoder elapsed time=908 milliseconds
 ```
  
+
+
+
+
+
