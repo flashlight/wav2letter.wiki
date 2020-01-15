@@ -4,7 +4,7 @@ wav2letter++ and its dependencies can also be built with the provided Dockerfile
 To use wav2letter++ with Docker:
 - Install [Docker](https://docs.docker.com/engine/installation/) and, if using the CUDA backend, [nvidia-docker](https://github.com/NVIDIA/nvidia-docker/)
 - Run the docker image with CUDA/CPU backend in a new container:
-  ```
+  ```sh
   # with CUDA backend (for CUDA 9.2)
   sudo docker run --runtime=nvidia --rm -itd --ipc=host --name w2l wav2letter/wav2letter:cuda-latest
   # with CUDA backend (for CUDA 10)
@@ -15,21 +15,21 @@ To use wav2letter++ with Docker:
   sudo docker exec -it w2l bash
   ```
 - One can also mount any necessary directories into a container, for example:
-  ```
+  ```sh
   sudo docker run --runtime=nvidia --rm -itd --ipc=host \
-       --volume original/path/on/your/machine:mounted/path/in/the/container 
-       --name w2l wav2letter/wav2letter:cuda-latest
+      --volume original/path/on/your/machine:mounted/path/in/the/container 
+      --name w2l wav2letter/wav2letter:cuda-latest
   ```
 
 - To run tests inside a container
 
-  ```
+  ```sh
   cd /root/wav2letter/build && make test
   ```
 
 - Update `flashlight` and `wav2letter` inside a container to have current master
   - for CUDA backend
-    ```
+    ```sh
     cd /root/flashilight && git pull
     cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CUDA && \
     make -j8 && make install 
@@ -40,7 +40,7 @@ To use wav2letter++ with Docker:
     make -j8 && \
     ```
   - for CPU backend
-    ```
+    ```sh
     cd /root/flashilight && git pull
     cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CPU && \
     make -j8 && make install
@@ -53,7 +53,7 @@ To use wav2letter++ with Docker:
 
 ## Build images by yourself
 To build Docker image from the source (using `--no-cache` will provide the latest version of `flashlight` inside the image if you have built the image previously for earlier versions of `wav2letter`) run the following commands:
-  ```
+  ```sh
   git clone --recursive https://github.com/facebookresearch/wav2letter.git
   cd wav2letter
   # for CUDA backend
