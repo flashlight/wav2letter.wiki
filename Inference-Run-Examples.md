@@ -26,12 +26,12 @@ The two libraries are useful for bootstrapping your own executables.
 ```Shell Session
 ~$> mkdir model
 ~$> cd model
-for f in acoustic_model.bin arch.txt decoder_options.json feature_extractor.bin language_model.bin lexicon.txt tokens.txt ; do wget http://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/${f} ; done
+for f in acoustic_model.bin tds_streaming.arch decoder_options.json feature_extractor.bin language_model.bin lexicon.txt tokens.txt ; do wget http://dl.fbaipublicfiles.com/wav2letter/inference/examples/model/${f} ; done
 
 ~/model$>ls -sh
 total 270M
 254M acoustic_model.bin  
-1.0K arch.txt	 
+1.0K tds_streaming.arch	 
 512 decoder_options.json   
 512 feature_extractor.bin   
 13M language_model.bin	
