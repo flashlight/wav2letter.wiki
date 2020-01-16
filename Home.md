@@ -21,5 +21,5 @@ Welcome to [wav2letter++](https://github.com/facebookresearch/wav2letter/) wiki 
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Python API</a><br/>
 
 <b>Inference Framework</b><br/>
-  * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework'>Overview</a><br/>
-  * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Run-Examples'>Tutorial</a><br/>
+  * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework---Overview'>Overview</a><br/>
+  * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework---Tutorial'>Tutorial</a><br/>
