@@ -34,8 +34,8 @@ To use wav2letter++ with Docker:
     cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CUDA && \
     make -j8 && make install 
     export MKLROOT=/opt/intel/mkl && export KENLM_ROOT_DIR=/root/kenlm && \
-    cd /root && git clone --recursive https://github.com/facebookresearch/wav2letter.git wav2letter_master && \
-    cd /root/wav2letter_master && mkdir -p build && \
+    cd /root/wav2letter && git remote set-url https://github.com/facebookresearch/wav2letter.git && \
+    git pull && rm -rf build/* \
     cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DW2L_LIBRARIES_USE_CUDA=ON -DW2L_BUILD_INFERENCE=ON && \
     make -j8 && \
     ```
@@ -45,8 +45,8 @@ To use wav2letter++ with Docker:
     cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CPU && \
     make -j8 && make install
     export KENLM_ROOT_DIR=/root/kenlm && \
-    cd /root && git clone --recursive https://github.com/facebookresearch/wav2letter.git wav2letter_master && \
-    cd /root/wav2letter_master && mkdir -p build && \
+    cd /root/wav2letter && git remote set-url https://github.com/facebookresearch/wav2letter.git && \
+    git pull && rm -rf build/* \
     cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DW2L_LIBRARIES_USE_CUDA=OFF -DW2L_BUILD_INFERENCE=ON && \
     make -j8 
     ```
