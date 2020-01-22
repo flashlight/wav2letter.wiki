@@ -1,5 +1,9 @@
 wav2letter++ and its dependencies can also be built with the provided Dockerfile. Both CUDA and CPU backends are supported with Docker
 
+## Docker images on the Docker hub
+ **Currently we have github actions to push new build for both CPU and CUDA backends for each commit on master.**
+https://hub.docker.com/r/wav2letter/wav2letter/tags
+
 ## Using pre-built Docker images
 To use wav2letter++ with Docker:
 - Install [Docker](https://docs.docker.com/engine/installation/) and, if using the CUDA backend, [nvidia-docker](https://github.com/NVIDIA/nvidia-docker/)
@@ -61,9 +65,6 @@ To build Docker image from the source (using `--no-cache` will provide the lates
   # for CPU backend
   sudo docker build --no-cache -f ./Dockerfile-CPU -t wav2letter .
   ```
-
-## Docker images on the Docker hub
-https://hub.docker.com/r/wav2letter/wav2letter/tags
 
 ## Training/decoding inside container
 For logging during training/testing/decoding inside a container, use the `--logtostderr=1 --minloglevel=0` flag.
