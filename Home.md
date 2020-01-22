@@ -13,13 +13,13 @@ Welcome to [wav2letter++](https://github.com/facebookresearch/wav2letter/) wiki 
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train A Model</a><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Distributed-training'>Distributed Training</a><br/>
 
-<b><a name="Installation">Decoding</a></b><br/>
+<b><a name="Decoding">Decoding</a></b><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Beam-Search-Decoder'>Beam Search Decoder</a><br/> 
 
-<b><a name="Installation">Python Bindings</a></b><br/>
+<b><a name="Python-Bindings">Python Bindings</a></b><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Python-bindings'>Building python bindings</a><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Python-bindings'>Python API</a><br/>
 
-<b><a name="Installation">Inference Framework</a></b><br/>
+<b><a name="Inference-Framework">Inference Framework</a></b><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Framework'>Overview</a><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Inference-Run-Examples'>Tutorial</a><br/>
