@@ -45,8 +45,8 @@ total 270M
 ~$> mkdir audio
 ~$> cd audio
 ~/audio$> wget -qO- http://www.openslr.org/resources/12/dev-clean.tar.gz | tar xvz
-~/audio$> find LibriSpeech/dev-clean -type f -name "*.flac" -exec echo sox {} {}".wav"  \;
-~/audio$> find "$(pwd)" LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav-all.lst
+~/audio$> find LibriSpeech/dev-clean -type f -name "*.flac" -execsox {} {}".wav"  \;
+~/audio$> find "$(pwd)"/LibriSpeech/dev-clean -type f -name "*.wav" > LibriSpeech-dev-clean-wav-all.lst
 ```
 We should have 2703 audio files.
 
