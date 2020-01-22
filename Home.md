@@ -7,7 +7,7 @@ Welcome to [wav2letter++](https://github.com/facebookresearch/wav2letter/) wiki 
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/General-building-instructions'>Build Instructions</a><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Building-Running-with-Docker'>Running With Docker</a><br/>
 
-<b>[Training](#Training)</b><br/>
+<b><a name="Training">Training</a></b><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Data-Preparation'>Data Preparation</a> <br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Writing-architecture-files'>Writing Architecture Files</a><br/>
   * <a href='https://github.com/facebookresearch/wav2letter/wiki/Train-a-model'>Train A Model</a><br/>
