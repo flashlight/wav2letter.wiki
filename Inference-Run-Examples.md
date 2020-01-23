@@ -72,7 +72,7 @@ Download and build [wav2letter-inference](https://github.com/facebookresearch/wa
 ~/$> git clone https://github.com/facebookresearch/wav2letter.git
 ~/$> cd wav2letter
 ~/wav2letter$> mkdir build
-~/wav2letter/build$> KENLM_ROOT_DIR=~/kenlm/build cmake .. -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON 
+~/wav2letter/build$> KENLM_ROOT_DIR=~/kenlm/build cmake .. -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON -DW2L_LIBRARIES_USE_CUDA=OFF 
 ```
 
 ## Simple Streaming Asr Example
