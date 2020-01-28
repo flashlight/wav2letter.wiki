@@ -5,10 +5,10 @@
 - [Download the example trained models from AWS S3](#download-the-example-trained-models-from-aws-s3)
 - [Download LibriSpeech audio samples from openslr.org](#download-librispeech-audio-samples-from-openslrorg)
 - [Download and build wav2letter-inference](#download-and-build-wav2letter-inference)
-- [Simple Streaming Asr Example](#simple-streaming-asr-example)
+- [Simple Streaming ASR Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
-- [Multithreaded Streaming Asr Example](#multithreaded-streaming-asr-example)
-- [Simple Streaming Asr Example using Docker](#simple-streaming-ASR-example-using-Docker)
+- [Multithreaded Streaming ASR Example](#multithreaded-streaming-asr-example)
+- [Simple Streaming ASR Example using Docker](#simple-streaming-ASR-example-using-Docker)
 
 ## Overview
  
@@ -75,7 +75,7 @@ Download and build [wav2letter-inference](https://github.com/facebookresearch/wa
 ~/wav2letter/build$> KENLM_ROOT_DIR=~/kenlm/build cmake .. -DW2L_BUILD_LIBRARIES_ONLY=ON -DW2L_BUILD_INFERENCE=ON -DW2L_LIBRARIES_USE_CUDA=OFF 
 ```
 
-## Simple Streaming Asr Example
+## Simple Streaming ASR Example
 [simple_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/SimpleStreamingASRExample.cpp) can be used as a unix pipe to dump translation for a wav stream.
 
 ```Shell Session
