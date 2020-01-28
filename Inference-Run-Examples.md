@@ -8,7 +8,7 @@
 - [Simple Streaming Asr Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
 - [Multithreaded Streaming Asr Example](#multithreaded-streaming-asr-example)
-- [Simple Streaming Asr Example using Docker](#simple-streaming-asr-example-usind-docker)
+- [Simple Streaming Asr Example using Docker](#simple-streaming-ASR-example-using-Docker)
 
 ## Overview
  
@@ -139,7 +139,7 @@ It can also transcribe a single file by directly pointing to it:
 Completed converting audio input file=/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
 ```
 
-## Multithreaded Streaming Asr Example
+## Multithreaded Streaming ASR Example
 
 [multithreaded_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/MultithreadedStreamingASRExample.cpp) can convert a large list of audio files using multiple threads.
 
