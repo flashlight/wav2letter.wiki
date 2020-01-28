@@ -4,11 +4,11 @@
 
 - [Download the example trained models from AWS S3](#download-the-example-trained-models-from-aws-s3)
 - [Download LibriSpeech audio samples from openslr.org](#download-librispeech-audio-samples-from-openslrorg)
+- [Simple Streaming ASR Example using Docker (super-easy single command without building anything)](#simple-streaming-ASR-example-using-Docker)
 - [Download and build wav2letter-inference](#download-and-build-wav2letter-inference)
 - [Simple Streaming ASR Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
 - [Multithreaded Streaming ASR Example](#multithreaded-streaming-asr-example)
-- [Simple Streaming ASR Example using Docker](#simple-streaming-ASR-example-using-Docker)
 
 ## Overview
  
@@ -55,7 +55,15 @@ We should have 2703 audio files.
 ~/audio$> wc -l LibriSpeech-dev-clean-wav.lst
 2703 LibriSpeech-dev-clean-wav.lst
 ```
-#### Download and build wav2letter-inference
+## Simple Streaming ASR Example using Docker 
+
+wav2letter inference Docker allows you to quickly run inference binaries without needing to install or build anything. You only need Docker installed and internet connection for automatically downloading the image on the first run.
+
+```Shell Session
+sudo docker run --rm -v ~:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr wav2letter/wav2letter:inference-latest sh -c "/root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | /root/wav2letter/build/inference/inference/examples/simple_streaming_asr_example --input_files_base_path /root/host/model"
+```
+
+## Download and build wav2letter-inference
 
 Download and build [kenlm](https://github.com/kpu/kenlm)
 ```Shell Session
@@ -188,14 +196,6 @@ Completed converting audio input files to text elapsed time=18648 milliseconds
 Completed create decoder elapsed time=908 milliseconds
 ```
  
-
-## Simple Streaming ASR Example using Docker 
-
-wav2letter inference Docker allows you to quickly run inference binaries without needing to install dependencies and build wav2letter inference.
-
-```Shell Session
-sudo docker run --rm -v ~:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr wav2letter/wav2letter:inference-latest sh -c "/root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | /root/wav2letter/build/inference/inference/examples/simple_streaming_asr_example --input_files_base_path /root/host/model"
-```
 
 
 
