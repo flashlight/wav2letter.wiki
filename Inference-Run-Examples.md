@@ -189,12 +189,12 @@ Completed create decoder elapsed time=908 milliseconds
 ```
  
 
-## Simple Streaming Asr Example using Docker 
+## Simple Streaming ASR Example using Docker 
 
-You can quickly run wav2letter inference binaries without needing to install dependencies and build wav2letter inference.
+wav2letter inference Docker allows you to quickly run inference binaries without needing to install dependencies and build wav2letter inference.
 
 ```Shell Session
-sudo docker run --rm -v ~/inference-example/:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr wav2letter/wav2letter:inference-latest sh -c "/root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | /root/wav2letter/build/inference/inference/examples/simple_streaming_asr_example --input_files_base_path /root/host/model"
+sudo docker run --rm -v ~:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr wav2letter/wav2letter:inference-latest sh -c "/root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | /root/wav2letter/build/inference/inference/examples/simple_streaming_asr_example --input_files_base_path /root/host/model"
 ```
 
 
