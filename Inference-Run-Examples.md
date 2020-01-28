@@ -4,7 +4,7 @@
 
 - [Download the example trained models from AWS S3](#download-the-example-trained-models-from-aws-s3)
 - [Download LibriSpeech audio samples from openslr.org](#download-librispeech-audio-samples-from-openslrorg)
-- [Simple Streaming ASR Example using Docker (super-easy single command without building anything)](#simple-streaming-ASR-example-using-Docker)
+- [Simple Streaming ASR Example using Docker (super easy)](#simple-streaming-ASR-example-using-Docker)
 - [Download and build wav2letter-inference](#download-and-build-wav2letter-inference)
 - [Simple Streaming ASR Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
