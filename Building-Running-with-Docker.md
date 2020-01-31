@@ -48,7 +48,7 @@ To use wav2letter++ with Docker:
   - for CPU backend
     ```sh
     cd /root/flashlight && git pull
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CPU && \
+     cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DFLASHLIGHT_BACKEND=CPU && \
     make -j8 && make install
     export KENLM_ROOT_DIR=/root/kenlm && \
     cd /root/wav2letter && git remote set-url https://github.com/facebookresearch/wav2letter.git && \
