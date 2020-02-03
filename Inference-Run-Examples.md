@@ -4,7 +4,9 @@
 
 - [Download the example trained models from AWS S3](#download-the-example-trained-models-from-aws-s3)
 - [Download LibriSpeech audio samples from openslr.org](#download-librispeech-audio-samples-from-openslrorg)
-- [Simple Streaming ASR Example using Docker (super easy)](#simple-streaming-ASR-example-using-Docker)
+- [Quickly run Streaming ASR Examples using Docker (super easy)](#Quickly-run-Streaming-ASR-Examples-using-Docker)
+  - [Simple Streaming ASR Example using Docker](#simple-streaming-ASR-example-using-Docker)
+  - [Multithreaded Streaming ASR Example using Docker](#Multithreaded-streaming-ASR-example-using-Docker)
 - [Download and build wav2letter-inference](#download-and-build-wav2letter-inference)
 - [Simple Streaming ASR Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
@@ -55,12 +57,33 @@ We should have 2703 audio files.
 ~/audio$> wc -l LibriSpeech-dev-clean-wav.lst
 2703 LibriSpeech-dev-clean-wav.lst
 ```
-## Simple Streaming ASR Example using Docker 
+
+## Quickly run Streaming ASR Examples using Docker 
+
+### Simple Streaming ASR Example using Docker 
 
 wav2letter inference Docker allows you to quickly run inference binaries without needing to install or build anything! You only need to have [Docker](https://docs.docker.com) installed and an internet connection for automatically downloading the image on the first run.
 
 ```Shell Session
 sudo docker run --rm -v ~:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr wav2letter/wav2letter:inference-latest sh -c "/root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav | /root/wav2letter/build/inference/inference/examples/simple_streaming_asr_example --input_files_base_path /root/host/model"
+```
+
+### Multithreaded Streaming ASR Example using Docker 
+
+wav2letter inference Docker allows you to also quickly run the high performance multi-threaded 
+inference binaries without needing to install or build anything! In this example we transcribe a single audio file into a transcription file.
+
+```Shell Session
+# Create output directory
+mkdir -p ~/audio/LibriSpeech-dev-clean-transcribed
+
+# Transcribe a single file named 777-126732-0070.flac.wav
+sudo docker run --rm -v ~:/root/host/ -it --ipc=host --name w2l -a stdin -a stdout -a stderr \
+wav2letter/wav2letter:inference-latest sh -c \
+"/root/wav2letter/build/inference/inference/examples/multithreaded_streaming_asr_example \
+--input_files_base_path /root/host/model \
+--input_audio_files /root/host/audio/LibriSpeech/dev-clean/777/126732/777-126732-0070.flac.wav \
+--output_files_base_path /root/host/audio/LibriSpeech-dev-clean-transcribed"
 ```
 
 ## Download and build wav2letter-inference
@@ -151,7 +174,7 @@ Completed converting audio input file=/home/avidov/audio/LibriSpeech/dev-clean/7
 
 [multithreaded_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/MultithreadedStreamingASRExample.cpp) can convert a large list of audio files using multiple threads.
 
-For running this exeample quickly on a laptop we can start with a smaller number of files. Here we preapre a audio file list with 50 files.
+For running this example quickly on a laptop we can start with a smaller number of files. Here we prepare a audio file list with 50 files.
 ```Shell Session
 ~/wav2letter/build$>head -50 ~/audio/LibriSpeech-dev-clean-wav-all.lst > ~/audio/LibriSpeech-dev-clean-wav-50-files.lst
 ```
@@ -164,8 +187,6 @@ Now let's run wav2letter on the entire list.
 
 ~/wav2letter/build$ inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav-50-files.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path ~/model --max_num_threads $(nproc)
 
-
-~/wav2letter/build:> inference/inference/examples/multithreaded_streaming_asr_example   --input_audio_file_of_paths ~/audio/LibriSpeech-dev-clean-wav.lst  --output_files_base_path ~/audio/LibriSpeech-dev-clean-transcribed  --input_files_base_path=$HOME/model --max_num_threads $(nproc)
 ...
 Will process 50 files.
 Started features model file loading ...
@@ -196,6 +217,7 @@ Completed converting audio input files to text elapsed time=18648 milliseconds
 Completed create decoder elapsed time=908 milliseconds
 ```
  
+
 
 
 
