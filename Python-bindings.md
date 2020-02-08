@@ -154,7 +154,7 @@ class MyPyLM(LM):
         self.mapping_states[state] = 0
         return state
  
-        def score(self, state : LMState, token_index : int):
+    def score(self, state : LMState, token_index : int):
         """
         Evaluate language model based on the current lm state and new word
         Parameters:
