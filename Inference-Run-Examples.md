@@ -168,7 +168,7 @@ It can also transcribe a single file by directly pointing to it:
 2000,3000,had never been to school
 3000,4000,missus
 4000,4260,began again brusquely
-Completed converting audio input file=/home/avidov/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
+Completed converting audio input file=/home/audio/LibriSpeech/dev-clean/777/126732/777-126732-0076.flac.wav to text... elapsed time=914 milliseconds
 ```
 
 ## Multithreaded Streaming ASR Example
@@ -210,9 +210,9 @@ Completed create decoder elapsed time=804 milliseconds
 
 Started converting audio input files to text ...
 Creating thread pool with 80 threads.
-audioFileToWordsFile() processing audioFileToWordsFile() processing 1/50 input=2//home/avidov/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0005.flac.wav50 output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0005.flac.wav.txt
-audioFileToWordsFile() processing audioFileToWordsFile() processing 4/50 input=/home/avidov/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0006.flac.wav output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0006.flac.wav.txt
-audioFileToWordsFile() processing 50/50 input=/home/avidov/audio/LibriSpeech/dev-clean/2277/149897/2277-149897-0004.flac.wav output=/home/avidov/audio/LibriSpeech-dev-clean-transcribed/2277-149897-0004.flac.wav.txt
+audioFileToWordsFile() processing audioFileToWordsFile() processing 1/50 input=2//home/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0005.flac.wav50 output=/home/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0005.flac.wav.txt
+audioFileToWordsFile() processing audioFileToWordsFile() processing 4/50 input=/home/audio/LibriSpeech/dev-clean/2277/149896/2277-149896-0006.flac.wav output=/home/audio/LibriSpeech-dev-clean-transcribed/2277-149896-0006.flac.wav.txt
+audioFileToWordsFile() processing 50/50 input=/home/audio/LibriSpeech/dev-clean/2277/149897/2277-149897-0004.flac.wav output=/home/audio/LibriSpeech-dev-clean-transcribed/2277-149897-0004.flac.wav.txt
 ...
 Completed converting audio input files to text elapsed time=18648 milliseconds
 Completed create decoder elapsed time=908 milliseconds
@@ -228,8 +228,8 @@ In the following example we make and run the interactive mode example and ask it
 ...
 Entering interactive command line shell. enter '?' for help.
 ------------------------------------------------------------
-$>input=/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav
-Transcribing file:/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav to:stdout
+$>input=/home/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav
+Transcribing file:/home/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav to:stdout
 Creating LexiconDecoder instance.
 #start (msec), end(msec), transcription
 0,1000,
