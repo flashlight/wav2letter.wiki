@@ -11,6 +11,7 @@
 - [Simple Streaming ASR Example](#simple-streaming-asr-example)
 - [Examine the transcription quality](#examine-the-transcription-quality)
 - [Multithreaded Streaming ASR Example](#multithreaded-streaming-asr-example)
+- [Interactive Streaming ASR Example](#Interactive-streaming-asr-example)
 
 ## Overview
  
@@ -174,7 +175,7 @@ Completed converting audio input file=/home/avidov/audio/LibriSpeech/dev-clean/7
 
 [multithreaded_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/MultithreadedStreamingASRExample.cpp) can convert a large list of audio files using multiple threads.
 
-For running this example quickly on a laptop we can start with a smaller number of files. Here we prepare a audio file list with 50 files.
+For running this example quickly on a laptop we can start with a smaller number of files. Here we prepare an audio file list with 50 files.
 ```Shell Session
 ~/wav2letter/build$>head -50 ~/audio/LibriSpeech-dev-clean-wav-all.lst > ~/audio/LibriSpeech-dev-clean-wav-50-files.lst
 ```
@@ -217,6 +218,39 @@ Completed converting audio input files to text elapsed time=18648 milliseconds
 Completed create decoder elapsed time=908 milliseconds
 ```
  
+## Interactive Streaming ASR Example
+[interactive_streaming_asr_example](https://github.com/facebookresearch/wav2letter/blob/master/inference/inference/examples/InteractiveStreamingASRExample.cpp) can be used to quickly poke around and transcribe audio files on the fly. Interactive mode loads the modules once (loading the modules takes 10-40 seconds) and opens a simple command line shell. From that shell you may transcribe audio files chosen on the fly and redirect the output. This executable is also very convenient to use from Python using popen().
+In the following example we make and run the interactive mode example and ask it to transcribe a single audio file. 
+
+```Shell Session
+~/wav2letter/build$> make interactive_streaming_asr_example -j $(nproc)
+~/wav2letter/build$> inference/inference/examples/interactive_streaming_asr_example --input_files_base_path ~/model 
+...
+Entering interactive command line shell. enter '?' for help.
+------------------------------------------------------------
+$>input=/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav
+Transcribing file:/private/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav to:stdout
+Creating LexiconDecoder instance.
+#start (msec), end(msec), transcription
+0,1000,
+1000,2000,the
+2000,3000,possessor of property had not
+3000,4000,only to face the awakened
+4000,5000,proletariat
+5000,6000,but they had also
+6000,7000,to fight amongst
+7000,7450,themselves
+#finish transcribing
+```
+
+It is possible to redirect the output to a file using as in:
+
+```Shell Session
+$>output=/tmp/txt
+```
+
+This will create a file or append an existing one.
+
 
 
 
