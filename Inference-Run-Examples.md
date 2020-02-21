@@ -251,6 +251,50 @@ $>output=/tmp/txt
 
 This will create a file or append an existing one.
 
+### How we can I use this from Python
+One can simply use shell process of `interactive_streaming_asr_example` in Python to process sequence of audios:
+```python
+import os
+import signal
+from subprocess import Popen, PIPE  
+
+
+model_path = "path/to/model/dir"
+w2l_bin = "path/to/interactive_streaming_asr_example"
+w2l_process = Popen(['{} --input_files_base_path={}'.format(w2l_bin, model_path)],
+                      stdin=PIPE, stdout=PIPE, stderr=PIPE,
+                      shell=True)
+
+paths_to_audio_file = ["path/to/audio/file", "path/to/audio/file2", "path/to/audio/file3", ...]
+for path_to_audio_file in paths_to_audio_file:
+    # write to the stdin of the process
+    # make sure to flush and add \n to the string
+    w2l_process.write(b"input={}\n".format(path_to_audio_file))
+    w2l_process.stdin.flush()
+    
+    while True:
+        # read from process stdout
+        output = p.stdout.readline()
+        if output == b'#finish transcribing\n':
+            # finish transcribing an audio
+            break
+        else:
+            print(output)
+# finish the process
+os.killpg(os.getpgid(w2l_process.pid), signal.SIGTERM)  
+```
+
+One can change saving output into file with and the decoding end token:
+```python
+w2l_process.stdin.write(b"output=/tmp/out.txt\n")
+w2l_process.stdin.write(b"endtoken=DONE\n")
+w2l_process.write(b"input={}\n".format(path_to_audio_file))
+w2l_process.stdin.flush()
+# the output will be saved in `/tmp/out.txt` and the last line will be `DONE` instead of '#finish transcribing'.
+```
+
+
+
 
 
 
