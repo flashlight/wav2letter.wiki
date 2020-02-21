@@ -229,7 +229,7 @@ In the following example we make and run the interactive mode example and ask it
 Entering interactive command line shell. enter '?' for help.
 ------------------------------------------------------------
 $>input=/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav
-Transcribing file:/private/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav to:stdout
+Transcribing file:/home/avidov/inference-example/audio/LibriSpeech/dev-clean/777/126732/777-126732-0011.flac.wav to:stdout
 Creating LexiconDecoder instance.
 #start (msec), end(msec), transcription
 0,1000,
