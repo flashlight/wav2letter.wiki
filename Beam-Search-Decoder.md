@@ -133,6 +133,8 @@ which requires `input batch size` x `LM context size` < `--lm_memory`. For examp
 
 We support decoding a dataset using several threads by setting `--nthread_decoder`. The samples in the dataset are dispatched equally to each thread. In case of decoding CTC/ASG models with KenLM language model, `--nthread_decoder` is simply the number of CPU threads to run beam-search decoding. If one wants to decode Seq2Seq models or with ConvLM, we need to use [Flashlight](https://github.com/facebookresearch/flashlight) to run forward pass in each thread. Since forwarding is not thread-safe, each thread needs to acquire resources for its own and a copy of acoustic model (the seq2seq criterion) and LM will be stored on the device it requested. Specifically, if `flashlight` is built with CUDA backend, 1 GPU is required per thread and `--nthread_decoder` should be no larger than the number of visible GPUs.
 
+We are supporting not consumer-producer scheme for parallel computations. `--nthread_decoder_am_forward` defines the number of threads for AM forward pass: all threads place forward results into the queue to process by beam-search decoder with maximum size of the queue `--emission_queue_size`. In case of running forward pass on GPUs `--nthread_decoder_am_forward` defines number of GPUs to use for parallel forward pass. `--nthread_decoder` threads are reading from the queue and perform beam-search decoding.
+
 
 ### 5. Online beam-search decoding
 
@@ -173,6 +175,8 @@ Decoders, except Seq2Seq decoder, are now supporting online decoding. It consume
 |`show`	|bool	|`false`	|`--show`	|N	|To print word transcriptions (target and predicted) for each sample into stdout	|
 |`showletters`	|bool	|`false`	|`--showletters`	|N	|To print token transcriptions (target and predicted) for each sample into stdout	|
 |`nthread_decoder`	|int	|1	|`--nthread_decoder 4`	|N	|Number of threads to run beam-search decoding (details in **Distributed running** section)	|
+|`nthread_decoder_am_forward`	|int	|1	|`--nthread_decoder_am_forward 2`	|N	|Number of threads to run AM forward pass (details in **Distributed running** section)	|
+|`emission_queue_size`	|int	|3000	|`--emission_queue_size 1000`	|N	|Maximum size of the emission queue (details in **Distributed running** section)	|
 |`sclite`	|string	|`''` 	|`--sclite path/to/file`	|N	|Specifies the path to save the logs, including the *stdout* log and the hypotheses and references in *sclite* format ([trn](http://www1.icsi.berkeley.edu/Speech/docs/sctk-1.2/infmts.htm#trn_fmt_name_0))	|
 
 ### Flags related to the beam-search algorithm
