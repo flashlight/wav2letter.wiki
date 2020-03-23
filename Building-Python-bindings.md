@@ -44,14 +44,14 @@ The following environment variables can be used to control various options:
 
 - For CUDA backend inside docker container run commands
 ```
-pip install torch==1.2.0 packaging==1.19
+pip install torch==1.2.0 packaging==19.1
 export KENLM_ROOT_DIR=/root/kenlm && \
 cd /root/wav2letter/bindings/python && pip install -e .
 ```
 
 - For CPU backend inside docker container run commands
 ```
-pip install torch==1.2.0 packaging==1.19
+pip install torch==1.2.0 packaging==19.1
 export USE_CUDA=0 && export KENLM_ROOT_DIR=/root/kenlm && \
 cd /root/wav2letter/bindings/python && pip install -e .
 ```
