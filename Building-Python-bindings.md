@@ -39,3 +39,19 @@ The following environment variables can be used to control various options:
 - `USE_KENLM=0` removes the KenLM dependency, but you won't be able to use the decoder unless you write C++ pybind11 bindings for your own LM.
 - `USE_MKL=1` will use Intel MKL for featurization but this may cause dynamic loading conflicts.
 - If you do not have `torch`, you'll only have a raw pointer interface to ASG criterion instead of `class ASGLoss(torch.nn.Module)`.
+
+### Build inside docker container
+
+- For CUDA backend inside docker container run commands
+```
+pip install torch==1.2.0 packaging==1.19
+export KENLM_ROOT_DIR=/root/kenlm && \
+cd /root/wav2letter/bindings/python && pip install -e .
+```
+
+- For CPU backend inside docker container run commands
+```
+pip install torch==1.2.0 packaging==1.19
+export USE_CUDA=0 && export KENLM_ROOT_DIR=/root/kenlm && \
+cd /root/wav2letter/bindings/python && pip install -e .
+```
