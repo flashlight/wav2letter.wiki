@@ -9,17 +9,16 @@ To use wav2letter++ with Docker:
 - Install [Docker](https://docs.docker.com/engine/installation/) and, if using the CUDA backend, [nvidia-docker](https://github.com/NVIDIA/nvidia-docker/)
 - Run the docker image with CUDA/CPU backend in a new container:
   ```sh
-  # with CUDA backend (for CUDA 9.2), with latest master commits
+  # with CUDA backend (for CUDA 10 and ubuntu 18.04), with latest master commits
   sudo docker run --runtime=nvidia --rm -itd --ipc=host --name w2l wav2letter/wav2letter:cuda-latest
-  # with CUDA backend (for CUDA 10), not latest commits in master
-  sudo docker run --runtime=nvidia --rm -itd --ipc=host --name w2l wav2letter/wav2letter:cuda-10-latest 
-  # or with CPU backend
+  # or with CPU backend (ubuntu 18.04)
   sudo docker run --rm -itd --ipc=host --name w2l wav2letter/wav2letter:cpu-latest
   # for Inference pipeline
   sudo docker run --rm -itd --ipc=host --name w2l wav2letter/wav2letter:inference-latest
   # go into bash in the container
   sudo docker exec -it w2l bash
   ```
+**Note** in CPU docker container one needs to run `export LD_LIBRARY_PATH=/opt/intel/compilers_and_libraries_2018.5.274/linux/mkl/lib/intel64:$LD_IBRARY_PATH` before doing anything.
 - One can also mount any necessary directories into a container, for example:
   ```sh
   sudo docker run --runtime=nvidia --rm -itd --ipc=host \
