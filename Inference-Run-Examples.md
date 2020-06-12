@@ -98,6 +98,10 @@ Download and build [kenlm](https://github.com/kpu/kenlm)
 ~/kenlm/build$> make -j $(nproc)
 ```
 
+Export MKL path. On most Linux-based systems, it is installed at /opt/intel/mkl.
+```Shell Session
+export MKLROOT=/opt/intel/mkl
+```
 Download and build [wav2letter-inference](https://github.com/facebookresearch/wav2letter/tree/master/inference)
 
 ```Shell Session
