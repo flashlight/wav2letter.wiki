@@ -220,7 +220,7 @@ wav2letter/build/Decode \
   --maxload 10 \
   --nthread_decoder 2 \
   --show \
-  --sholetters \
+  --showletters \
   --lexicon path/to/the/lexicon/file \
   --uselexicon [true, false] \
   --lm path/to/lm/file \
