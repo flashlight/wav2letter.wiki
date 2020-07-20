@@ -22,7 +22,7 @@ To use wav2letter++ with Docker:
 - One can also mount any necessary directories into a container, for example:
   ```sh
   sudo docker run --runtime=nvidia --rm -itd --ipc=host \
-      --volume original/path/on/your/machine:mounted/path/in/the/container 
+      --volume original/path/on/your/machine:mounted/path/in/the/container \
       --name w2l wav2letter/wav2letter:cuda-latest
   ```
 
