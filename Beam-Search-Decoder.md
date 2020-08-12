@@ -214,7 +214,7 @@ Decoders, except Seq2Seq decoder, are now supporting online decoding. It consume
 We assume that saved `datadir`, `tokensdir` , `tokens` are stored with existing paths inside AM model (otherwise you should redefine their in the command line command). Also `criterion`, `wordseparator` and `usewordpiece` will be loaded from the model. To use saved previously **Emission Set** exchange `am` flag to the `emission_dir`
 
 ```bash
-wav2letter/build/Decode \
+wav2letter/build/Decoder \
   --am path/to/train/am.bin \
   --test path/to/test/list/file \  
   --maxload 10 \
@@ -261,7 +261,7 @@ One can simply put all the flags into file, for example (name of the file `decod
 and then run **Decode binary** with these flags (also one can add other flags in the command line)
 
 ```bash
-wav2letter/build/Decode \
+wav2letter/build/Decoder \
   --flagsfile decode.cfg \
   --lmweight 1 \
   --wordscore 0 \
