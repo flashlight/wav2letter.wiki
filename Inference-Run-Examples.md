@@ -273,12 +273,12 @@ paths_to_audio_file = ["path/to/audio/file", "path/to/audio/file2", "path/to/aud
 for path_to_audio_file in paths_to_audio_file:
     # write to the stdin of the process
     # make sure to flush and add \n to the string
-    w2l_process.write(b"input={}\n".format(path_to_audio_file))
+    w2l_process.stdin.write("input={}\n".format(path_to_audio_file).encode())
     w2l_process.stdin.flush()
     
     while True:
         # read from process stdout
-        output = p.stdout.readline()
+        output = w2l_process.stdout.readline()
         if output == b'#finish transcribing\n':
             # finish transcribing an audio
             break
