@@ -1,4 +1,12 @@
-Welcome to [wav2letter++](https://github.com/facebookresearch/wav2letter/) wiki !
+# Important Note:
+
+### wav2letter has been moved to [Flashlight](https://github.com/facebookresearch/flashlight) in the [ASR Application](https://github.com/facebookresearch/flashlight/tree/master/flashlight/app/asr). 
+
+The below instructions only apply to [wav2letter v0.2](https://github.com/facebookresearch/flashlight/releases/tag/v0.2), which can be built with [Flashlight v0.2](https://github.com/facebookresearch/flashlight/releases/tag/v0.2) as a dependency.
+
+
+***
+
 
 ## Table of Contents
 
